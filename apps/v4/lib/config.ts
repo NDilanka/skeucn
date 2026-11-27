@@ -1,12 +1,12 @@
 export const siteConfig = {
-  name: "shadcn/ui",
-  url: "https://ui.shadcn.com",
-  ogImage: "https://ui.shadcn.com/og.jpg",
+  name: "skeucn",
+  url: "https://skeucn.dev",
+  ogImage: "https://skeucn.dev/og.jpg",
   description:
-    "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+    "Sleek tactile skeuomorphic components in matte alabaster and velvety graphite. Machined, accessible primitives with code you can customize, extend, and own.",
   links: {
-    twitter: "https://twitter.com/shadcn",
-    github: "https://github.com/shadcn-ui/ui",
+    twitter: "https://twitter.com/skeucn",
+    github: "https://github.com/skeucn/ui",
   },
   navItems: [
     {
@@ -45,6 +45,6 @@ export const siteConfig = {
 }
 
 export const META_THEME_COLORS = {
-  light: "#ffffff",
-  dark: "#09090b",
+  light: "#EEEEF0",
+  dark: "#141619",
 }

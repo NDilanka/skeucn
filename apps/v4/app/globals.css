@@ -47,13 +47,13 @@
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: calc(var(--radius) * 0.875);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -94,99 +94,227 @@
   --color-code-number: var(--code-number);
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
+  --color-skeu-canvas: var(--skeu-canvas);
+  --color-skeu-panel: var(--skeu-panel);
+  --color-skeu-raised: var(--skeu-raised);
+  --color-skeu-well: var(--skeu-well);
+  --color-skeu-accent: var(--skeu-accent);
+  --color-skeu-emerald: var(--skeu-emerald);
+  --color-skeu-emerald-rim: var(--skeu-emerald-rim);
 }
 
+/* ============================================================================
+   LIGHT THEME — Studio Matte Alabaster (skeucn v4 Verified)
+   ============================================================================ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0% 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0% 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0% 0 0);
-  --primary: oklch(0% 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.97 0.01 17);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0% 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --surface: oklch(0.98 0 0);
-  --surface-foreground: var(--foreground);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.96 0 0);
-  --code-number: oklch(0.56 0 0);
-  --selection: oklch(0% 0 0);
-  --selection-foreground: oklch(1 0 0);
+  color-scheme: light;
+  --radius: 0.5rem;
+
+  /* Core Tactile Surfaces — Calm Monochrome Alabaster */
+  --skeu-canvas: #EEEEF0;
+  --skeu-panel: #F8F8FA;
+  --skeu-raised: #FFFFFF;
+  --skeu-well: #EAECEF;
+
+  /* Restrained Hardware Accents (zero neon outer glow) */
+  --skeu-accent: #E24608;
+  --skeu-accent-hover: #EB5214;
+  --skeu-accent-edge: #B53404;
+  --skeu-emerald: #2FA884;
+  --skeu-emerald-rim: #45C19F;
+  --skeu-led-emerald: #2FA884;
+  --skeu-led-orange: #E24608;
+
+  /* Porcelain-Smooth Micro-Grain */
+  --skeu-grain-opacity: 0.010;
+
+  /* Card / Panel Chassis — Directional Satin Porcelain Sheen & Multi-Tier AO */
+  --skeu-chassis-bg: linear-gradient(180deg, #FCFCFD 0%, #F7F7F9 42%, #F2F3F5 100%);
+  --skeu-chassis-border: rgba(17, 20, 28, 0.06);
+  --skeu-chassis-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(17, 20, 28, 0.03),
+    0 1px 2px rgba(17, 22, 30, 0.04),
+    0 6px 14px -4px rgba(17, 22, 30, 0.045),
+    0 16px 34px -12px rgba(17, 22, 30, 0.075);
+
+  /* Raised Satin Keycap / Control Surface — Seamless Inset Seam, Zero Outer Ring */
+  --skeu-surface-bg: linear-gradient(180deg, #FFFFFF 0%, #F9FAFC 50%, #EFF1F5 100%);
+  --skeu-surface-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(17, 20, 28, 0.065),
+    inset 0 0 0 1px rgba(17, 20, 28, 0.08),
+    0 1px 2px rgba(17, 20, 28, 0.065),
+    0 3px 8px -2px rgba(17, 20, 28, 0.055);
+  --skeu-surface-shadow-active:
+    inset 0 1.5px 3px rgba(17, 20, 28, 0.12),
+    inset 0 0 0 1px rgba(17, 20, 28, 0.10),
+    0 0.5px 1px rgba(17, 20, 28, 0.04);
+
+  /* Debossed / Recessed Input & Capsule Well — Clean Satin Alabaster */
+  --skeu-well-bg: linear-gradient(180deg, #EAECEF 0%, #F3F4F6 100%);
+  --skeu-well-border: rgba(17, 20, 28, 0.065);
+  --skeu-well-shadow:
+    inset 0 1.5px 2.5px rgba(17, 20, 28, 0.08),
+    inset 0 0.5px 1px rgba(17, 20, 28, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.98);
+
+  /* Pinpoint LED Unlit Bead */
+  --skeu-led-off-bg: #B5B8C0;
+  --skeu-led-off-shadow: inset 0 0.5px 1px rgba(17, 20, 28, 0.28);
+
+  /* Semantic Design Tokens */
+  --background: #EEEEF0;
+  --foreground: #222428;
+  --card: #F8F8FA;
+  --card-foreground: #222428;
+  --popover: #FAFAFB;
+  --popover-foreground: #222428;
+  --primary: #2B2D32;
+  --primary-foreground: #FAFAFB;
+  --secondary: #FFFFFF;
+  --secondary-foreground: #222428;
+  --muted: #E6E7EB;
+  --muted-foreground: #76787F;
+  --accent: #EAECEF;
+  --accent-foreground: #222428;
+  --destructive: #C93535;
+  --destructive-foreground: #FAFAFB;
+  --border: rgba(17, 20, 28, 0.075);
+  --input: rgba(17, 20, 28, 0.09);
+  --ring: #2B2D32;
+  --chart-1: #E24608;
+  --chart-2: #2FA884;
+  --chart-3: #4B4E56;
+  --chart-4: #76787F;
+  --chart-5: #B5B8C0;
+  --sidebar: #F4F4F6;
+  --sidebar-foreground: #222428;
+  --sidebar-primary: #2B2D32;
+  --sidebar-primary-foreground: #FAFAFB;
+  --sidebar-accent: #E6E7EB;
+  --sidebar-accent-foreground: #222428;
+  --sidebar-border: rgba(17, 20, 28, 0.065);
+  --sidebar-ring: #2B2D32;
+  --surface: #F4F4F6;
+  --surface-foreground: #222428;
+  --code: #E8E9ED;
+  --code-foreground: #222428;
+  --code-highlight: #DFE1E6;
+  --code-number: #76787F;
+  --selection: #222428;
+  --selection-foreground: #FAFAFB;
 }
 
+/* ============================================================================
+   DARK THEME — Velvety Anodized Graphite (skeucn v4 Verified)
+   ============================================================================ */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.58 0.22 27);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.439 0 0);
-  --surface: oklch(0.2 0 0);
-  --surface-foreground: oklch(0.708 0 0);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.27 0 0);
-  --code-number: oklch(0.72 0 0);
-  --selection: oklch(0.922 0 0);
-  --selection-foreground: oklch(0.205 0 0);
+  color-scheme: dark;
+
+  /* Core Tactile Surfaces — Calm Velvety Graphite */
+  --skeu-canvas: #141619;
+  --skeu-panel: #202427;
+  --skeu-raised: #262B30;
+  --skeu-well: #0D0F12;
+
+  /* Restrained Hardware Accents */
+  --skeu-accent: #E24608;
+  --skeu-accent-hover: #EE5416;
+  --skeu-accent-edge: #9A2A02;
+  --skeu-emerald: #58C4A4;
+  --skeu-emerald-rim: #45C19F;
+  --skeu-led-emerald: #45C19F;
+  --skeu-led-orange: #E24608;
+
+  /* Velvety Anodized Micro-Grain */
+  --skeu-grain-opacity: 0.016;
+
+  /* Card / Panel Chassis — Bead-Blasted Anodized Slab Sheen + Multi-Tier AO */
+  --skeu-chassis-bg: linear-gradient(180deg, #25292E 0%, #202428 46%, #1C2023 100%);
+  --skeu-chassis-border: rgba(255, 255, 255, 0.085);
+  --skeu-chassis-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.115),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.34),
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 8px 18px -6px rgba(0, 0, 0, 0.36),
+    0 18px 38px -12px rgba(0, 0, 0, 0.52);
+
+  /* Raised Satin Keycap / Control Surface — Seamless Inset Seam */
+  --skeu-surface-bg: linear-gradient(180deg, #30353C 0%, #282D33 50%, #22262C 100%);
+  --skeu-surface-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1.5px 3px rgba(0, 0, 0, 0.44),
+    0 5px 12px -3px rgba(0, 0, 0, 0.38);
+  --skeu-surface-shadow-active:
+    inset 0 2px 4px rgba(0, 0, 0, 0.56),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0.5px 1.5px rgba(0, 0, 0, 0.36);
+
+  /* Recessed Input & Slot Cavity — Deepened Milled Top Wall */
+  --skeu-well-bg: linear-gradient(180deg, #08090B 0%, #0D0F13 55%, #14161A 100%);
+  --skeu-well-border: rgba(255, 255, 255, 0.06);
+  --skeu-well-shadow:
+    inset 0 2px 4.5px rgba(0, 0, 0, 0.80),
+    inset 0 1px 1.5px rgba(0, 0, 0, 0.62),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+
+  /* Pinpoint LED Unlit Bead */
+  --skeu-led-off-bg: #32363D;
+  --skeu-led-off-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.75);
+
+  /* Semantic Design Tokens */
+  --background: #141619;
+  --foreground: #F2F5F7;
+  --card: #202427;
+  --card-foreground: #F2F5F7;
+  --popover: #23272B;
+  --popover-foreground: #F2F5F7;
+  --primary: #F2F5F7;
+  --primary-foreground: #141619;
+  --secondary: #262B30;
+  --secondary-foreground: #EEF2F5;
+  --muted: #191C1F;
+  --muted-foreground: #7C8086;
+  --accent: #272C31;
+  --accent-foreground: #F2F5F7;
+  --destructive: #D44040;
+  --destructive-foreground: #FAFAFB;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.075);
+  --ring: #45C19F;
+  --chart-1: #E24608;
+  --chart-2: #58C4A4;
+  --chart-3: #8F96A0;
+  --chart-4: #5C626C;
+  --chart-5: #3A3F47;
+  --sidebar: #1B1E22;
+  --sidebar-foreground: #F2F5F7;
+  --sidebar-primary: #F2F5F7;
+  --sidebar-primary-foreground: #141619;
+  --sidebar-accent: #252A2F;
+  --sidebar-accent-foreground: #F2F5F7;
+  --sidebar-border: rgba(255, 255, 255, 0.075);
+  --sidebar-ring: #45C19F;
+  --surface: #1A1D21;
+  --surface-foreground: #C8CDD4;
+  --code: #0E1014;
+  --code-foreground: #E6EAEE;
+  --code-highlight: #1C2026;
+  --code-number: #6E737B;
+  --selection: #F2F5F7;
+  --selection-foreground: #141619;
 }
 
 @layer base {
   /* Anchor jumps clear the sticky header; typeset's scroll-margin adds air. */
   html {
     scroll-padding-top: var(--header-height);
+    @apply overscroll-y-none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   * {
@@ -195,11 +323,10 @@
   ::selection {
     @apply bg-selection text-selection-foreground;
   }
-  html {
-    @apply overscroll-y-none;
-  }
   body {
     position: relative;
+    background-color: var(--skeu-canvas);
+    color: var(--foreground);
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
@@ -232,11 +359,11 @@
 }
 
 @utility border-grid {
-  @apply border-border/50 dark:border-border;
+  @apply border-border/70 dark:border-border;
 }
 
 @utility section-soft {
-  @apply bg-linear-to-b from-background to-surface/40 dark:bg-background 3xl:fixed:bg-none;
+  @apply bg-background;
 }
 
 @utility theme-container {
@@ -279,7 +406,98 @@
   }
 }
 
+/* ============================================================================
+   TACTILE SKEUOMORPHIC MATERIAL PRIMITIVES (skeucn v4 Verified)
+   ============================================================================ */
 @layer components {
+  /* Porcelain-smooth sandblasted micro-grain (top-level chassis surfaces only) */
+  .skeu-grain {
+    position: relative;
+  }
+
+  .skeu-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 160px 160px;
+    opacity: var(--skeu-grain-opacity);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Matte studio hardware chassis panel */
+  .skeu-chassis {
+    background-image: var(--skeu-chassis-bg);
+    background-color: var(--skeu-panel);
+    border: 1px solid var(--skeu-chassis-border);
+    box-shadow: var(--skeu-chassis-shadow);
+  }
+
+  /* Raised satin tactile surface (seamless inset seam, zero outer ring gap) */
+  .skeu-surface {
+    background-image: var(--skeu-surface-bg);
+    background-color: var(--skeu-raised);
+    border: 0;
+    box-shadow: var(--skeu-surface-shadow);
+  }
+
+  /* Clean debossed / recessed well */
+  .skeu-well {
+    background-image: var(--skeu-well-bg);
+    background-color: var(--skeu-well);
+    border: 1px solid var(--skeu-well-border);
+    box-shadow: var(--skeu-well-shadow);
+  }
+
+  /* Crisp mechanical actuation — interactive properties only (zero theme-flip lag) */
+  .skeu-press {
+    transition-property: transform, box-shadow, opacity, border-color;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .skeu-press:active:not(:disabled):not([data-disabled]):not([aria-haspopup="menu"]):not([aria-haspopup="listbox"]) {
+    transform: translateY(1px);
+    transition-duration: 55ms;
+    transition-timing-function: ease-out;
+  }
+
+  /* Pinpoint 5px hardware status pip (zero neon aura) */
+  .skeu-led {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    vertical-align: middle;
+  }
+
+  .skeu-led-emerald,
+  .skeu-led[data-led="emerald"] {
+    background-color: #45C19F;
+    box-shadow:
+      inset 0 0.5px 0.5px rgba(255, 255, 255, 0.65),
+      0 0 4px rgba(69, 193, 159, 0.55);
+  }
+
+  .skeu-led-orange,
+  .skeu-led[data-led="orange"] {
+    background-color: #E24608;
+    box-shadow:
+      inset 0 0.5px 0.5px rgba(255, 230, 210, 0.55),
+      0 0 3px rgba(226, 70, 8, 0.32);
+  }
+
+  .skeu-led-off,
+  .skeu-led[data-led="off"] {
+    background-color: var(--skeu-led-off-bg);
+    box-shadow: var(--skeu-led-off-shadow);
+  }
+
   /* Component links (asChild buttons, cards) keep their own affordances
      inside typeset prose. Consumer-level rule: this app knows its components
      carry data-slot. Same layer as typeset, wins on specificity. */
@@ -310,8 +528,9 @@
     background-color: var(--color-code);
     color: var(--color-code-foreground);
     border-radius: var(--radius-2xl);
-    border-width: 0px;
-    border-color: var(--border);
+    border-width: 1px;
+    border-color: var(--skeu-well-border);
+    box-shadow: var(--skeu-well-shadow);
     margin-top: calc(var(--spacing) * 6);
     overflow: hidden;
     font-size: var(--text-sm);
@@ -333,7 +552,7 @@
   }
 
   [data-rehype-pretty-code-title] {
-    border-bottom: color-mix(in oklab, var(--border) 30%, transparent);
+    border-bottom: color-mix(in oklab, var(--border) 60%, transparent);
     border-bottom-width: 1px;
     border-bottom-style: solid;
     padding-block: calc(var(--spacing) * 2.5);
@@ -453,10 +672,18 @@
     font-family: var(--font-mono);
     font-size: 0.8rem;
   }
+
+  .dialog-ring {
+    @apply skeu-chassis rounded-2xl;
+  }
 }
 
-@layer components {
-  .dialog-ring {
-    @apply rounded-xl border-none bg-clip-padding shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800;
+@media (prefers-reduced-motion: reduce) {
+  .skeu-press,
+  .skeu-press:active,
+  [data-slot="button"],
+  [data-slot="button"]:active {
+    transform: none !important;
+    transition: none !important;
   }
 }

@@ -24,14 +24,22 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
-  keywords: ["Next.js", "React", "Tailwind CSS", "Components", "shadcn"],
+  keywords: [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Components",
+    "skeucn",
+    "Tactile UI",
+    "Skeuomorphism",
+  ],
   authors: [
     {
-      name: "shadcn",
-      url: "https://shadcn.com",
+      name: "skeucn",
+      url: siteConfig.url,
     },
   ],
-  creator: "shadcn",
+  creator: "skeucn",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -53,7 +61,7 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [`${siteConfig.url}/opengraph-image.png`],
-    creator: "@shadcn",
+    creator: "@skeucn",
   },
   icons: {
     icon: "/favicon.ico",
@@ -92,8 +100,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                if (localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.querySelector('meta[name="theme-color"]').setAttribute('content', '${META_THEME_COLORS.dark}')
+                var qt = new URLSearchParams(location.search).get('theme');
+                if (qt === 'light' || qt === 'dark') {
+                  localStorage.setItem('theme', qt);
+                }
+                var isDark = qt === 'dark' || (qt !== 'light' && (localStorage.theme === 'dark' || ((!('theme' in localStorage) || localStorage.theme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)));
+                if (isDark) {
+                  document.documentElement.classList.add('dark');
+                  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '${META_THEME_COLORS.dark}');
+                } else {
+                  document.documentElement.classList.remove('dark');
                 }
               } catch (_) {}
             `,
@@ -103,7 +119,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "group/body overscroll-none antialiased [--footer-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)]"
+          "group/body overscroll-none bg-background text-foreground antialiased [--footer-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)]"
         )}
       >
         <ThemeProvider>
