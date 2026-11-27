@@ -16,9 +16,9 @@ import { Button } from "@/styles/radix-luma/ui/button"
 export const dynamic = "force-static"
 export const revalidate = false
 
-const title = "The Foundation for your Design System"
+const title = "Machined Tactile Examples"
 const description =
-  "A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code."
+  "Explore real-world dashboards, forms, and application views crafted with skeucn in matte alabaster and velvety graphite."
 
 export const metadata: Metadata = {
   title,

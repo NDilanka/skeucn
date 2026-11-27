@@ -82,13 +82,16 @@ export function CodeBlockCommand({
           <div className="flex size-4 items-center justify-center rounded-[1px] bg-foreground opacity-70">
             <IconTerminal className="size-3 text-code" />
           </div>
-          <TabsList className="rounded-none bg-transparent p-0">
+          <TabsList
+            variant="line"
+            className="gap-1 border-b-0 bg-transparent p-0"
+          >
             {Object.entries(tabs).map(([key]) => {
               return (
                 <TabsTrigger
                   key={key}
                   value={key}
-                  className="h-7 border border-transparent pt-0.5 shadow-none! data-[state=active]:border-input data-[state=active]:bg-background!"
+                  className="h-7 rounded-[6px] border-0 px-2.5 text-xs font-medium text-muted-foreground after:hidden hover:text-foreground data-[state=active]:bg-gradient-to-b data-[state=active]:from-[#FFFFFF] data-[state=active]:to-[#F1F2F6] data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(17,20,28,0.06),0_1px_2px_rgba(17,20,28,0.08)] dark:data-[state=active]:from-[#2E333A] dark:data-[state=active]:to-[#24282E] dark:data-[state=active]:text-[#F4F6F8] dark:data-[state=active]:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),inset_0_0_0_1px_rgba(255,255,255,0.075),0_1px_4px_rgba(0,0,0,0.45)]"
                 >
                   {key}
                 </TabsTrigger>

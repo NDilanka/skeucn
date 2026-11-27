@@ -47,6 +47,20 @@ function Button({
   VariantProps<typeof buttonVariants> & {
     led?: ButtonLedState
   }) {
+  const resolvedChildren = led ? (
+    <>
+      <span
+        aria-hidden="true"
+        data-slot="button-led"
+        data-led={led}
+        className={cn("skeu-led size-[5px]", `skeu-led-${led}`)}
+      />
+      {children}
+    </>
+  ) : (
+    children
+  )
+
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -54,18 +68,9 @@ function Button({
       data-size={size}
       data-led={led}
       className={cn(buttonVariants({ variant, size, className }))}
+      {...(resolvedChildren !== undefined ? { children: resolvedChildren } : {})}
       {...props}
-    >
-      {led ? (
-        <span
-          aria-hidden="true"
-          data-slot="button-led"
-          data-led={led}
-          className={cn("skeu-led size-[5px]", `skeu-led-${led}`)}
-        />
-      ) : null}
-      {children}
-    </ButtonPrimitive>
+    />
   )
 }
 
