@@ -3,27 +3,130 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "cn"
 
+export type SwitchAccent = "graphite" | "orange" | "emerald"
+
 function Switch({
   className,
   size = "default",
+  accent = "graphite",
   ...props
 }: SwitchPrimitive.Root.Props & {
   size?: "sm" | "default"
+  accent?: SwitchAccent
 }) {
+  const isSculpturalOrange = accent === "orange"
+
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
       data-size={size}
+      data-accent={accent}
       className={cn(
-        "cn-switch peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "peer group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-full border-0 outline-none select-none after:absolute after:-inset-x-3 after:-inset-y-2",
+        "transition-[box-shadow,background-color] duration-[200ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+        "focus-visible:ring-2 focus-visible:ring-foreground/25 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-[#45C19F]/55",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+
+        // Standard Image 1 ADV monochrome / emerald borderless switch
+        !isSculpturalOrange && [
+          size === "default" ? "h-[24px] w-[44px] p-[2px]" : "h-[20px] w-[36px] p-[2px]",
+          "bg-gradient-to-b from-[#CFD1D6] to-[#DCDEE2]",
+          "shadow-[inset_0_1.5px_3px_rgba(17,20,28,0.14),inset_0_0_0_1px_rgba(17,20,28,0.05),0_1px_0_rgba(255,255,255,0.95)]",
+          "dark:from-[#0C0E12] dark:to-[#13161B]",
+          "dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.88),inset_0_0_0_1px_rgba(255,255,255,0.055),0_1px_0_rgba(255,255,255,0.05)]",
+        ],
+        accent === "graphite" && [
+          "data-checked:from-[#26282C] data-checked:to-[#3A3C42]",
+          "data-checked:shadow-[inset_0_1.5px_3.5px_rgba(0,0,0,0.52),inset_0_0_0_1px_rgba(0,0,0,0.22),0_1px_0_rgba(255,255,255,0.95)]",
+          "dark:data-checked:from-[#262B32] dark:data-checked:to-[#353B44]",
+          "dark:data-checked:shadow-[inset_0_2px_4px_rgba(0,0,0,0.68),inset_0_0_0_1px_rgba(255,255,255,0.09),0_1px_0_rgba(255,255,255,0.06)]",
+        ],
+        accent === "emerald" && [
+          "data-checked:from-[#247B60] data-checked:to-[#2FA884]",
+          "data-checked:shadow-[inset_0_1.5px_3px_rgba(0,30,20,0.35),inset_0_0_0_1px_rgba(18,86,65,0.25),0_1px_0_rgba(255,255,255,0.95)]",
+          "dark:data-checked:from-[#1B3932] dark:data-checked:to-[#244D44]",
+          "dark:data-checked:shadow-[inset_0_2px_4px_rgba(0,0,0,0.65),inset_0_0_0_1px_rgba(69,193,159,0.32),0_1px_0_rgba(255,255,255,0.06)]",
+        ],
+
+        // Video 1 sculptural mechanical detent switch
+        isSculpturalOrange && [
+          size === "default" ? "h-[28px] w-[54px] p-[3px]" : "h-[22px] w-[44px] p-[2px]",
+          "bg-gradient-to-b from-[#CFD2DA] via-[#D8DBE2] to-[#E3E5EB]",
+          "shadow-[inset_0_2px_4.5px_rgba(17,20,28,0.18),inset_0_1px_1.5px_rgba(17,20,28,0.10),inset_0_0_0_1px_rgba(17,20,28,0.065),0_1px_0_rgba(255,255,255,0.96)]",
+          "data-checked:from-[#24272E] data-checked:via-[#2C3038] data-checked:to-[#353A43]",
+          "data-checked:shadow-[inset_0_2px_5px_rgba(0,0,0,0.62),inset_0_-1px_1px_rgba(255,255,255,0.08),inset_0_0_0_1px_rgba(0,0,0,0.28),0_1px_0_rgba(255,255,255,0.96)]",
+          "dark:from-[#08090C] dark:via-[#0C0E12] dark:to-[#121419]",
+          "dark:shadow-[inset_0_2.5px_5.5px_rgba(0,0,0,0.95),inset_0_-1px_1px_rgba(255,255,255,0.05),inset_0_0_0_1px_rgba(255,255,255,0.075),0_1px_0_rgba(255,255,255,0.06)]",
+          "dark:data-checked:from-[#08090C] dark:data-checked:via-[#0C0E12] dark:data-checked:to-[#121419]",
+          "dark:data-checked:shadow-[inset_0_2.5px_5.5px_rgba(0,0,0,0.95),inset_0_-1px_1px_rgba(255,255,255,0.05),inset_0_0_0_1px_rgba(255,255,255,0.075),0_1px_0_rgba(255,255,255,0.06)]",
+        ],
         className
       )}
       {...props}
     >
+      {isSculpturalOrange ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute overflow-hidden rounded-full",
+            size === "default" ? "inset-[3px]" : "inset-[2px]"
+          )}
+        >
+          <span
+            className={cn(
+              "absolute top-0 left-0 rounded-full opacity-0 translate-x-0",
+              "bg-[linear-gradient(180deg,#FF9238_0%,#F2570A_42%,#CA3702_82%,#8C2200_100%)]",
+              "shadow-[inset_1px_1px_1.5px_rgba(255,232,198,0.60),-2px_0_8px_rgba(242,87,10,0.52)]",
+              "transition-[opacity,transform] duration-[200ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+              "group-data-checked/switch:opacity-100",
+              size === "default"
+                ? "size-[22px] group-data-checked/switch:translate-x-[12px]"
+                : "size-[18px] group-data-checked/switch:translate-x-[10px]"
+            )}
+          />
+        </span>
+      ) : null}
+
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="cn-switch-thumb pointer-events-none block ring-0 transition-transform"
-      />
+        className={cn(
+          "pointer-events-none relative z-[2] rounded-full border-0 ring-0 transition-transform duration-[200ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform",
+          !isSculpturalOrange && [
+            "block",
+            "bg-gradient-to-b from-[#FFFFFF] via-[#F7F8FA] to-[#EBEDF1]",
+            "shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(17,20,28,0.06),0_1px_2.5px_rgba(0,0,0,0.22),0_3px_6px_-1px_rgba(0,0,0,0.12)]",
+            "dark:from-[#F2F4F8] dark:via-[#E2E5EC] dark:to-[#C9CED8]",
+            "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(0,0,0,0.18),0_1.5px_3.5px_rgba(0,0,0,0.72),0_3px_7px_-1px_rgba(0,0,0,0.48)]",
+            size === "default"
+              ? "size-[20px] translate-x-0 data-checked:translate-x-[20px]"
+              : "size-[16px] translate-x-0 data-checked:translate-x-[16px]",
+          ],
+          isSculpturalOrange && [
+            "flex items-center justify-end",
+            "bg-[linear-gradient(155deg,#FFFFFF_0%,#F3F5F8_48%,#DFE3EA_100%)]",
+            "shadow-[inset_0_1px_0.5px_rgba(255,255,255,1),inset_0_-1px_1px_rgba(17,20,28,0.12),0_2px_4px_rgba(17,20,28,0.22),0_4px_9px_-1px_rgba(17,20,28,0.14)]",
+            "dark:bg-[linear-gradient(155deg,#ECEFF4_0%,#B7BDC8_48%,#747A86_100%)]",
+            "dark:shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.88),inset_0_-1px_1.5px_rgba(0,0,0,0.42),0_2px_5px_rgba(0,0,0,0.82),-2px_3px_8px_rgba(0,0,0,0.55)]",
+            size === "default"
+              ? "h-[22px] w-[30px] translate-x-0 data-checked:translate-x-[18px]"
+              : "h-[18px] w-[25px] translate-x-0 data-checked:translate-x-[15px]",
+          ]
+        )}
+      >
+        {isSculpturalOrange ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "block rounded-full",
+              "bg-[linear-gradient(140deg,rgba(17,20,28,0.12)_0%,rgba(17,20,28,0.03)_48%,rgba(255,255,255,0.82)_100%)]",
+              "shadow-[inset_1px_1px_2.5px_rgba(17,20,28,0.10),inset_-1px_-1px_2px_rgba(255,255,255,0.65)]",
+              "dark:bg-[linear-gradient(140deg,rgba(0,0,0,0.26)_0%,rgba(0,0,0,0.06)_50%,rgba(255,255,255,0.34)_100%)]",
+              "dark:shadow-[inset_1px_1px_2.5px_rgba(0,0,0,0.26),inset_-1px_-1px_2px_rgba(255,255,255,0.28)]",
+              size === "default" ? "mr-[4px] size-[14px]" : "mr-[3px] size-[12px]"
+            )}
+          />
+        ) : null}
+      </SwitchPrimitive.Thumb>
     </SwitchPrimitive.Root>
   )
 }

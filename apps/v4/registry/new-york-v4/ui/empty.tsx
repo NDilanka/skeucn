@@ -6,7 +6,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12",
+        "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-2xl border border-dashed border-black/[0.10] bg-black/[0.015] p-6 text-center text-balance shadow-[inset_0_1.5px_3px_rgba(17,20,28,0.04),0_1px_0_rgba(255,255,255,0.85)] md:p-12 dark:border-white/[0.09] dark:bg-black/[0.16] dark:shadow-[inset_0_2px_5px_rgba(0,0,0,0.45),0_1px_0_rgba(255,255,255,0.04)]",
         className
       )}
       {...props}
@@ -33,7 +33,7 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6",
+        icon: "skeu-surface flex size-11 shrink-0 items-center justify-center rounded-xl border-0 text-foreground [&_svg:not([class*='size-'])]:size-5",
       },
     },
     defaultVariants: {
@@ -61,7 +61,10 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-title"
-      className={cn("text-lg font-medium tracking-tight", className)}
+      className={cn(
+        "font-heading text-base font-medium tracking-[-0.015em] text-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -72,7 +75,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <div
       data-slot="empty-description"
       className={cn(
-        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "text-[0.8125rem]/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground",
         className
       )}
       {...props}

@@ -244,7 +244,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex h-full w-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm"
+          className="flex h-full w-full flex-col bg-gradient-to-b from-[#F5F5F7] to-[#EFEFF2] group-data-[variant=floating]:skeu-chassis group-data-[variant=floating]:rounded-2xl dark:from-[#1D2025] dark:to-[#171A1E]"
         >
           {children}
         </div>
@@ -310,7 +310,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       data-slot="sidebar-inset"
       className={cn(
         "relative flex w-full flex-1 flex-col bg-background",
-        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "md:peer-data-[variant=inset]:skeu-chassis md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-2xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -326,7 +326,7 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("h-8 w-full bg-background shadow-none", className)}
+      className={cn("h-8 w-full", className)}
       {...props}
     />
   )
@@ -474,16 +474,29 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  [
+    "peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-[8px] border-0 p-2 text-left text-[0.8125rem] ring-sidebar-ring outline-hidden transition-[width,height,padding,background-color,box-shadow,color] duration-150",
+    "group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+    "text-sidebar-foreground/80 hover:bg-black/[0.04] hover:text-sidebar-foreground dark:hover:bg-white/[0.05]",
+    "focus-visible:ring-2 active:bg-black/[0.06] dark:active:bg-white/[0.07]",
+    "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
+    // Tactile extruded satin active keycap (borderless — zero double-outline)
+    "data-[active=true]:bg-gradient-to-b data-[active=true]:from-[#FFFFFF] data-[active=true]:to-[#F1F2F6] data-[active=true]:font-medium data-[active=true]:text-[#1A1C20]",
+    "data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(17,20,28,0.065),0_1px_2px_rgba(17,20,28,0.07)]",
+    "dark:data-[active=true]:from-[#2E333A] dark:data-[active=true]:to-[#24282E] dark:data-[active=true]:text-[#F4F6F8]",
+    "dark:data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1.5px_4px_rgba(0,0,0,0.45)]",
+    "data-[state=open]:hover:bg-black/[0.045] data-[state=open]:hover:text-sidebar-foreground dark:data-[state=open]:hover:bg-white/[0.055]",
+    "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  ].join(" "),
   {
     variants: {
       variant: {
-        default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+        default: "",
         outline:
-          "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
+          "skeu-surface hover:from-[#FFFFFF] hover:to-[#F3F5F8] dark:hover:from-[#353B42] dark:hover:to-[#282D34]",
       },
       size: {
-        default: "h-8 text-sm",
+        default: "h-8 text-[0.8125rem]",
         sm: "h-7 text-xs",
         lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
       },
@@ -686,10 +699,10 @@ function SidebarMenuSubButton({
       data-size={size}
       data-active={isActive}
       className={cn(
-        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
-        "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
+        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-[7px] border-0 px-2 text-sidebar-foreground/80 ring-sidebar-ring outline-hidden transition-colors duration-150 hover:bg-black/[0.04] hover:text-sidebar-foreground focus-visible:ring-2 active:bg-black/[0.06] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 dark:hover:bg-white/[0.05] dark:active:bg-white/[0.07] [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+        "data-[active=true]:bg-gradient-to-b data-[active=true]:from-[#FFFFFF] data-[active=true]:to-[#F1F2F6] data-[active=true]:font-medium data-[active=true]:text-[#1A1C20] data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(17,20,28,0.065),0_1px_2px_rgba(17,20,28,0.06)] dark:data-[active=true]:from-[#2E333A] dark:data-[active=true]:to-[#24282E] dark:data-[active=true]:text-[#F4F6F8] dark:data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1.5px_4px_rgba(0,0,0,0.42)]",
         size === "sm" && "text-xs",
-        size === "md" && "text-sm",
+        size === "md" && "text-[0.8125rem]",
         "group-data-[collapsible=icon]:hidden",
         className
       )}

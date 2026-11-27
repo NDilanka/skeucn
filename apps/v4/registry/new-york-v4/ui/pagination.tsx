@@ -55,9 +55,17 @@ function PaginationLink({
       data-active={isActive}
       className={cn(
         buttonVariants({
-          variant: isActive ? "outline" : "ghost",
+          variant: "ghost",
           size,
         }),
+        isActive && [
+          "border-0 bg-gradient-to-b from-[#FFFFFF] via-[#F9FAFC] to-[#EFF1F5] text-[#1D1F23]",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(17,20,28,0.06),inset_0_0_0_1px_rgba(17,20,28,0.08),0_1px_2px_rgba(17,20,28,0.07),0_3px_7px_-2px_rgba(17,20,28,0.055)]",
+          "hover:from-[#FFFFFF] hover:via-[#FCFDFF] hover:to-[#F3F5F8] hover:text-[#1D1F23]",
+          "dark:from-[#30353C] dark:via-[#282D33] dark:to-[#22262C] dark:text-[#F4F6F8]",
+          "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.36),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1.5px_3px_rgba(0,0,0,0.44),0_4px_10px_-2px_rgba(0,0,0,0.36)]",
+          "dark:hover:from-[#373D45] dark:hover:via-[#2E343B] dark:hover:to-[#272C32] dark:hover:text-[#F4F6F8]",
+        ],
         className
       )}
       {...props}
@@ -107,7 +115,10 @@ function PaginationEllipsis({
     <span
       aria-hidden
       data-slot="pagination-ellipsis"
-      className={cn("flex size-9 items-center justify-center", className)}
+      className={cn(
+        "flex size-9 items-center justify-center text-muted-foreground/80",
+        className
+      )}
       {...props}
     >
       <MoreHorizontalIcon className="size-4" />

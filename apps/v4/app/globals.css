@@ -407,15 +407,13 @@
 }
 
 /* ============================================================================
-   TACTILE SKEUOMORPHIC MATERIAL PRIMITIVES (skeucn v4 Verified)
+   TACTILE SKEUOMORPHIC MATERIAL PRIMITIVES (skeucn v4 Verified — @utility)
    ============================================================================ */
-@layer components {
-  /* Porcelain-smooth sandblasted micro-grain (top-level chassis surfaces only) */
-  .skeu-grain {
-    position: relative;
-  }
+/* Porcelain-smooth sandblasted micro-grain (top-level chassis surfaces only) */
+@utility skeu-grain {
+  position: relative;
 
-  .skeu-grain::before {
+  &::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -427,76 +425,95 @@
     pointer-events: none;
     z-index: 1;
   }
+}
 
-  /* Matte studio hardware chassis panel */
-  .skeu-chassis {
-    background-image: var(--skeu-chassis-bg);
-    background-color: var(--skeu-panel);
-    border: 1px solid var(--skeu-chassis-border);
-    box-shadow: var(--skeu-chassis-shadow);
-  }
+/* Matte studio hardware chassis panel */
+@utility skeu-chassis {
+  background-image: var(--skeu-chassis-bg);
+  background-color: var(--skeu-panel);
+  border: 1px solid var(--skeu-chassis-border);
+  box-shadow: var(--skeu-chassis-shadow);
+}
 
-  /* Raised satin tactile surface (seamless inset seam, zero outer ring gap) */
-  .skeu-surface {
-    background-image: var(--skeu-surface-bg);
-    background-color: var(--skeu-raised);
-    border: 0;
-    box-shadow: var(--skeu-surface-shadow);
-  }
+/* Raised satin tactile surface (seamless inset seam, zero outer ring gap) */
+@utility skeu-surface {
+  background-image: var(--skeu-surface-bg);
+  background-color: var(--skeu-raised);
+  border: 0;
+  box-shadow: var(--skeu-surface-shadow);
+}
 
-  /* Clean debossed / recessed well */
-  .skeu-well {
-    background-image: var(--skeu-well-bg);
-    background-color: var(--skeu-well);
-    border: 1px solid var(--skeu-well-border);
-    box-shadow: var(--skeu-well-shadow);
-  }
+/* Clean debossed / recessed well */
+@utility skeu-well {
+  background-image: var(--skeu-well-bg);
+  background-color: var(--skeu-well);
+  border: 1px solid var(--skeu-well-border);
+  box-shadow: var(--skeu-well-shadow);
+}
 
-  /* Crisp mechanical actuation — interactive properties only (zero theme-flip lag) */
-  .skeu-press {
-    transition-property: transform, box-shadow, opacity, border-color;
-    transition-duration: 160ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
+/* Crisp mechanical actuation — interactive properties only (zero theme-flip lag) */
+@utility skeu-press {
+  transition-property: transform, box-shadow, opacity, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
-  .skeu-press:active:not(:disabled):not([data-disabled]):not([aria-haspopup="menu"]):not([aria-haspopup="listbox"]) {
+  &:active:not(:disabled):not([data-disabled]):not([aria-haspopup="menu"]):not([aria-haspopup="listbox"]) {
     transform: translateY(1px);
     transition-duration: 55ms;
     transition-timing-function: ease-out;
   }
+}
 
-  /* Pinpoint 5px hardware status pip (zero neon aura) */
-  .skeu-led {
-    position: relative;
-    display: inline-block;
-    flex-shrink: 0;
-    width: 5px;
-    height: 5px;
-    border-radius: 9999px;
-    vertical-align: middle;
-  }
+/* Pinpoint 5px hardware status pip (zero neon aura) */
+@utility skeu-led {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  vertical-align: middle;
 
-  .skeu-led-emerald,
-  .skeu-led[data-led="emerald"] {
+  &[data-led="emerald"] {
     background-color: #45C19F;
     box-shadow:
       inset 0 0.5px 0.5px rgba(255, 255, 255, 0.65),
       0 0 4px rgba(69, 193, 159, 0.55);
   }
 
-  .skeu-led-orange,
-  .skeu-led[data-led="orange"] {
+  &[data-led="orange"] {
     background-color: #E24608;
     box-shadow:
       inset 0 0.5px 0.5px rgba(255, 230, 210, 0.55),
       0 0 3px rgba(226, 70, 8, 0.32);
   }
 
-  .skeu-led-off,
-  .skeu-led[data-led="off"] {
+  &[data-led="off"] {
     background-color: var(--skeu-led-off-bg);
     box-shadow: var(--skeu-led-off-shadow);
   }
+}
+
+@utility skeu-led-emerald {
+  background-color: #45C19F;
+  box-shadow:
+    inset 0 0.5px 0.5px rgba(255, 255, 255, 0.65),
+    0 0 4px rgba(69, 193, 159, 0.55);
+}
+
+@utility skeu-led-orange {
+  background-color: #E24608;
+  box-shadow:
+    inset 0 0.5px 0.5px rgba(255, 230, 210, 0.55),
+    0 0 3px rgba(226, 70, 8, 0.32);
+}
+
+@utility skeu-led-off {
+  background-color: var(--skeu-led-off-bg);
+  box-shadow: var(--skeu-led-off-shadow);
+}
+
+@layer components {
 
   /* Component links (asChild buttons, cards) keep their own affordances
      inside typeset prose. Consumer-level rule: this app knows its components
