@@ -6,7 +6,7 @@ import { Slot } from "radix-ui"
 import { Button } from "@/registry/new-york-v4/ui/button"
 
 const attachmentVariants = cva(
-  "group/attachment skeu-chassis relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl text-card-foreground transition-[background-color,border-color,box-shadow] duration-150 focus-within:ring-2 focus-within:ring-ring/35 has-[>a,>button]:hover:brightness-[0.985] dark:has-[>a,>button]:hover:brightness-105 data-[state=error]:border-[#C93535]/30 data-[state=idle]:border-dashed",
+  "group/attachment skeu-surface relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl text-card-foreground transition-[transform,box-shadow,border-color,opacity] duration-150 focus-within:shadow-[0_0_0_2px_var(--skeu-panel),0_0_0_4px_var(--skeu-focus-ring)] has-[>a,>button[data-slot=attachment-trigger]]:hover:skeu-surface-hover has-[>a,>button[data-slot=attachment-trigger]]:hover:-translate-y-[0.5px] data-[state=error]:border data-[state=error]:border-[#C43030]/35 data-[state=idle]:before:pointer-events-none data-[state=idle]:before:absolute data-[state=idle]:before:inset-[3px] data-[state=idle]:before:rounded-[9px] data-[state=idle]:before:border data-[state=idle]:before:border-dashed data-[state=idle]:before:border-black/[0.15] dark:data-[state=error]:border-[#E04F4F]/40 dark:data-[state=idle]:before:border-white/[0.14]",
   {
     variants: {
       size: {
@@ -46,13 +46,13 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "skeu-well relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md group-data-[state=error]/attachment:border-[#C93535]/25 group-data-[state=error]/attachment:bg-[#C93535]/10 group-data-[state=error]/attachment:bg-none group-data-[state=error]/attachment:text-destructive group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
+  "skeu-well relative flex aspect-square w-10 shrink-0 items-center justify-center rounded-lg text-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md group-data-[state=error]/attachment:skeu-well-invalid group-data-[state=error]/attachment:text-destructive group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
         icon: "",
         image:
-          "opacity-60 group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100 *:[img]:aspect-square *:[img]:w-full *:[img]:object-cover",
+          "opacity-60 group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100 *:[img]:aspect-square *:[img]:w-full *:[img]:rounded-[7px] *:[img]:object-cover",
       },
     },
     defaultVariants: {
@@ -183,7 +183,7 @@ function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="attachment-group"
       className={cn(
-        "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
+        "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain -mx-0.5 px-0.5 py-1.5 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
         className
       )}
       {...props}

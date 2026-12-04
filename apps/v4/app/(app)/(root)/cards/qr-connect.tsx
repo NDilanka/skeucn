@@ -34,23 +34,48 @@ export function QrConnect() {
   return (
     <Card>
       <CardContent className="flex justify-center pt-6">
-        <div className="rounded-xl border bg-white p-4">
-          <svg
-            viewBox="0 0 21 21"
-            className="size-40 text-black"
-            role="img"
-            aria-label="Connect device QR code"
-            shapeRendering="crispEdges"
-          >
-            <rect width="21" height="21" fill="white" />
-            {qrCells.map((row, y) =>
-              [...row].map((cell, x) =>
-                cell === "1" ? (
-                  <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />
-                ) : null
-              )
-            )}
-          </svg>
+        <div className="skeu-well relative rounded-2xl p-2.5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 left-1.5 size-2 rounded-tl-[4px] border-t border-l border-black/15 dark:border-white/20"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1.5 right-1.5 size-2 rounded-tr-[4px] border-t border-r border-black/15 dark:border-white/20"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1.5 left-1.5 size-2 rounded-bl-[4px] border-b border-l border-black/15 dark:border-white/20"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-1.5 bottom-1.5 size-2 rounded-br-[4px] border-r border-b border-black/15 dark:border-white/20"
+          />
+          <div className="skeu-bezel rounded-xl bg-[#F2F3F6] p-3.5 dark:bg-[#E2E5EC]">
+            <svg
+              viewBox="0 0 21 21"
+              className="size-38 text-[#16181D]"
+              role="img"
+              aria-label="Connect device QR code"
+              shapeRendering="crispEdges"
+            >
+              <rect width="21" height="21" fill="transparent" />
+              {qrCells.map((row, y) =>
+                [...row].map((cell, x) =>
+                  cell === "1" ? (
+                    <rect
+                      key={`${x}-${y}`}
+                      x={x}
+                      y={y}
+                      width="1"
+                      height="1"
+                      fill="currentColor"
+                    />
+                  ) : null
+                )
+              )}
+            </svg>
+          </div>
         </div>
       </CardContent>
       <CardHeader className="text-center">

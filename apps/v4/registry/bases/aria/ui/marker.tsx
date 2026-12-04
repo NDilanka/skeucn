@@ -54,7 +54,10 @@ function MarkerIcon({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="marker-icon"
       aria-hidden="true"
-      className={cn("cn-marker-icon shrink-0", className)}
+      className={cn(
+        "cn-marker-icon inline-flex shrink-0 items-center justify-center",
+        className
+      )}
       {...props}
     />
   )

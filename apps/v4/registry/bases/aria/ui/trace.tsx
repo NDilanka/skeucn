@@ -26,23 +26,50 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+type TraceLedState = "emerald" | "orange" | "amber" | "red" | "warm" | "off"
+
+const TRACE_STATUS_LED: Record<"running" | "error" | "pending", TraceLedState> =
+  {
+    running: "emerald",
+    error: "red",
+    pending: "amber",
+  }
+
 function TraceLine({
   className,
   status,
+  led,
+  children,
   ...props
 }: React.ComponentProps<"span"> & {
   status?: "running" | "error" | "pending"
+  led?: TraceLedState
 }) {
+  const resolvedLed = led ?? (status ? TRACE_STATUS_LED[status] : undefined)
+
   return (
     <span
       data-slot="trace-line"
       data-status={status}
       className={cn(
-        "cn-trace-line flex w-fit max-w-full min-w-0 items-center text-muted-foreground transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
+        "cn-trace-line flex w-fit max-w-full min-w-0 items-center text-muted-foreground transition-[color,opacity] in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
         className
       )}
       {...props}
-    />
+    >
+      {resolvedLed && (
+        <span
+          data-slot="trace-led"
+          data-led={resolvedLed}
+          aria-hidden="true"
+          className={cn(
+            "cn-trace-led",
+            status === "running" && "skeu-led-pulse"
+          )}
+        />
+      )}
+      {children}
+    </span>
   )
 }
 

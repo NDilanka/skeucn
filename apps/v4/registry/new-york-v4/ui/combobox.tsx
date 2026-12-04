@@ -33,7 +33,7 @@ function ComboboxTrigger({
       {children}
       <ChevronDownIcon
         data-slot="combobox-trigger-icon"
-        className="pointer-events-none size-3.5 text-muted-foreground"
+        className="pointer-events-none size-3.5 text-muted-foreground transition-transform duration-150 in-data-[popup-open]:rotate-180"
       />
     </ComboboxPrimitive.Trigger>
   )
@@ -116,11 +116,7 @@ function ComboboxContent({
           data-slot="combobox-content"
           data-chips={!!anchor}
           className={cn(
-            "group/combobox-content relative max-h-96 w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-[12px] border text-popover-foreground duration-100 outline-hidden",
-            "border-black/[0.075] bg-gradient-to-b from-[#FFFFFF] via-[#F9FAFC] to-[#F3F4F7]",
-            "shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_2px_6px_rgba(17,20,28,0.06),0_12px_28px_-6px_rgba(17,20,28,0.12)]",
-            "dark:border-white/[0.085] dark:from-[#262B31] dark:via-[#21252A] dark:to-[#1C2024]",
-            "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_12px_rgba(0,0,0,0.48),0_16px_36px_-8px_rgba(0,0,0,0.62)]",
+            "group/combobox-content skeu-glass relative max-h-96 w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) rounded-xl text-popover-foreground duration-120 outline-hidden",
             "data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             className
           )}
@@ -153,8 +149,8 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-[7px] py-1.5 pr-8 pl-2.5 text-[0.8125rem] transition-colors duration-100 outline-hidden select-none",
-        "data-highlighted:bg-black/[0.055] data-highlighted:text-foreground dark:data-highlighted:bg-[#45C19F]/[0.12] dark:data-highlighted:text-[#F2F5F7]",
+        "relative flex w-full cursor-default items-center gap-2 rounded-[7px] py-1.5 pr-8 pl-2.5 text-[0.8125rem] transition-[box-shadow,opacity] duration-100 outline-hidden select-none",
+        "data-highlighted:bg-black/[0.055] data-highlighted:text-foreground data-highlighted:shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] dark:data-highlighted:bg-white/[0.08] dark:data-highlighted:text-[#F2F5F7] dark:data-highlighted:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -167,7 +163,7 @@ function ComboboxItem({
           <span className="pointer-events-none absolute right-2.5 flex size-4 items-center justify-center" />
         }
       >
-        <CheckIcon className="pointer-events-none size-3.5 stroke-[2.25] text-foreground pointer-coarse:size-4.5 dark:text-[#45C19F]" />
+        <CheckIcon className="pointer-events-none size-3.5 stroke-[2.25] text-foreground pointer-coarse:size-4.5 dark:text-[var(--skeu-emerald)]" />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   )
@@ -225,10 +221,7 @@ function ComboboxSeparator({
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
-      className={cn(
-        "-mx-1.5 my-1.5 h-px bg-black/[0.065] dark:bg-white/[0.075]",
-        className
-      )}
+      className={cn("skeu-seam-h -mx-1.5 my-1.5", className)}
       {...props}
     />
   )
@@ -243,14 +236,9 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-[9px] border px-2.5 py-1.5 text-[0.8125rem] transition-[border-color,box-shadow] duration-150",
-        "border-black/[0.065] bg-gradient-to-b from-[#EAECEF] to-[#F3F4F6]",
-        "shadow-[inset_0_1.5px_2.5px_rgba(17,20,28,0.08),inset_0_0.5px_1px_rgba(17,20,28,0.04),0_1px_0_rgba(255,255,255,0.98)]",
-        "dark:border-white/[0.06] dark:from-[#08090B] dark:via-[#0D0F13] dark:to-[#13161A]",
-        "dark:shadow-[inset_0_2px_4.5px_rgba(0,0,0,0.80),inset_0_1px_1.5px_rgba(0,0,0,0.62),0_1px_0_rgba(255,255,255,0.07)]",
-        "focus-within:border-black/[0.22] focus-within:bg-[#F7F8FA] focus-within:bg-none focus-within:shadow-[inset_0_1px_2px_rgba(17,20,28,0.05),0_0_0_2px_rgba(17,20,28,0.06)]",
-        "dark:focus-within:border-[#45C19F]/60 dark:focus-within:bg-gradient-to-b dark:focus-within:from-[#08090B] dark:focus-within:via-[#0D0F13] dark:focus-within:to-[#13161A] dark:focus-within:shadow-[inset_0_2px_4.5px_rgba(0,0,0,0.80),0_0_0_1.5px_rgba(69,193,159,0.20)]",
-        "has-aria-invalid:border-[#C44545]/45 dark:has-aria-invalid:border-[#D45555]/45 has-data-[slot=combobox-chip]:px-1.5",
+        "skeu-well flex min-h-9 flex-wrap items-center gap-1.5 rounded-[9px] px-2.5 py-1.5 text-[0.8125rem] transition-[border-color,box-shadow,opacity] duration-150",
+        "focus-within:skeu-well-focus",
+        "has-aria-invalid:skeu-well-invalid has-data-[slot=combobox-chip]:px-1.5",
         className
       )}
       {...props}
@@ -270,11 +258,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-[22px] w-fit items-center justify-center gap-1 rounded-[6px] border-0 px-2 text-xs font-medium whitespace-nowrap text-foreground",
-        "bg-gradient-to-b from-[#FFFFFF] via-[#F8F9FB] to-[#EFF1F5]",
-        "shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(17,20,28,0.08),0_1px_1.5px_rgba(17,20,28,0.06)]",
-        "dark:from-[#30353C] dark:via-[#282D33] dark:to-[#22262C] dark:text-[#EEF2F5]",
-        "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1px_2px_rgba(0,0,0,0.42)]",
+        "skeu-surface flex h-[22px] w-fit items-center justify-center gap-1 rounded-[6px] px-2 text-xs font-medium whitespace-nowrap text-foreground",
         "has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0.5",
         className
       )}
@@ -302,7 +286,7 @@ function ComboboxChipsInput({
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
       className={cn(
-        "min-w-16 flex-1 bg-transparent text-[0.8125rem] outline-none placeholder:text-[#8A8C94] dark:placeholder:text-[#787A80]",
+        "min-w-16 flex-1 bg-transparent text-[0.8125rem] outline-none placeholder:text-muted-foreground",
         className
       )}
       {...props}

@@ -19,6 +19,7 @@ type CarouselProps = {
   plugins?: CarouselPlugin
   orientation?: "horizontal" | "vertical"
   setApi?: (api: CarouselApi) => void
+  framed?: boolean
 }
 
 type CarouselContextProps = {
@@ -47,6 +48,7 @@ function Carousel({
   opts,
   setApi,
   plugins,
+  framed = false,
   className,
   children,
   ...props
@@ -120,10 +122,15 @@ function Carousel({
     >
       <div
         onKeyDownCapture={handleKeyDown}
-        className={cn("relative", className)}
+        className={cn(
+          "relative",
+          framed && "skeu-bezel skeu-well rounded-2xl p-2",
+          className
+        )}
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
+        data-framed={framed ? "true" : undefined}
         {...props}
       >
         {children}
@@ -138,7 +145,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      className="-m-1.5 overflow-hidden p-1.5"
       data-slot="carousel-content"
     >
       <div
@@ -185,7 +192,7 @@ function CarouselPrevious({
       variant={variant}
       size={size}
       className={cn(
-        "absolute size-8 rounded-full",
+        "skeu-surface skeu-keycap-dish skeu-press skeu-focus-halo hover:skeu-surface-hover active:skeu-surface-active absolute size-8 touch-manipulation rounded-full disabled:opacity-40",
         orientation === "horizontal"
           ? "top-1/2 -left-12 -translate-y-1/2"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -215,7 +222,7 @@ function CarouselNext({
       variant={variant}
       size={size}
       className={cn(
-        "absolute size-8 rounded-full",
+        "skeu-surface skeu-keycap-dish skeu-press skeu-focus-halo hover:skeu-surface-hover active:skeu-surface-active absolute size-8 touch-manipulation rounded-full disabled:opacity-40",
         orientation === "horizontal"
           ? "top-1/2 -right-12 -translate-y-1/2"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -238,4 +245,5 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  useCarousel,
 }

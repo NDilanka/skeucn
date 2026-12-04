@@ -3,28 +3,36 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "cn"
 
+export type ProgressAccent = "graphite" | "emerald" | "orange"
+
+export interface ProgressProps extends ProgressPrimitive.Root.Props {
+  accent?: ProgressAccent
+}
+
 function Progress({
   className,
   children,
   value,
+  accent = "graphite",
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: ProgressProps) {
   return (
     <ProgressPrimitive.Root
       value={value}
       data-slot="progress"
+      data-accent={accent}
       className={cn("cn-progress-root flex flex-wrap gap-3", className)}
       {...props}
     >
       {children}
       <ProgressTrack>
-        <ProgressIndicator />
+        <ProgressIndicator data-accent={accent} />
       </ProgressTrack>
     </ProgressPrimitive.Root>
   )
 }
 
-function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
+function ProgressTrack({ className, children, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
@@ -33,7 +41,14 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
       )}
       data-slot="progress-track"
       {...props}
-    />
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        data-slot="progress-ticks"
+        className="cn-progress-ticks pointer-events-none absolute inset-0 rounded-full"
+      />
+    </ProgressPrimitive.Track>
   )
 }
 
@@ -44,7 +59,10 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("cn-progress-indicator h-full transition-all", className)}
+      className={cn(
+        "cn-progress-indicator h-full transition-[width,transform] duration-300 ease-[var(--skeu-ease-detent)]",
+        className
+      )}
       {...props}
     />
   )

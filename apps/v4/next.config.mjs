@@ -220,7 +220,7 @@ const nextConfig = {
       {
         source: "/code/:path*",
         destination:
-          "https://raw.githubusercontent.com/shadcn-ui/ui/refs/heads/main/:path*",
+          "https://raw.githubusercontent.com/NDilanka/skeucn/refs/heads/skeucn/:path*",
         permanent: false,
       },
     ]

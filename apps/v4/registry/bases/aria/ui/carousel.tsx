@@ -19,6 +19,7 @@ type CarouselProps = {
   plugins?: CarouselPlugin
   orientation?: "horizontal" | "vertical"
   setApi?: (api: CarouselApi) => void
+  framed?: boolean
 }
 
 type CarouselContextProps = {
@@ -47,6 +48,7 @@ function Carousel({
   opts,
   setApi,
   plugins,
+  framed = false,
   className,
   children,
   ...props
@@ -120,10 +122,15 @@ function Carousel({
     >
       <div
         onKeyDownCapture={handleKeyDown}
-        className={cn("relative", className)}
+        className={cn(
+          "cn-carousel relative",
+          framed && "cn-carousel-framed",
+          className
+        )}
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
+        data-framed={framed ? "true" : undefined}
         {...props}
       >
         {children}
@@ -138,7 +145,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      className="cn-carousel-content -m-1.5 overflow-hidden p-1.5"
       data-slot="carousel-content"
     >
       <div
@@ -162,7 +169,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
       aria-roledescription="slide"
       data-slot="carousel-item"
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full",
+        "cn-carousel-item min-w-0 shrink-0 grow-0 basis-full",
         orientation === "horizontal" ? "pl-4" : "pt-4",
         className
       )}

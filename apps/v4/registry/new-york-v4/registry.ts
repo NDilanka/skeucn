@@ -1,5 +1,7 @@
 import { registryItemSchema, type Registry } from "shadcn/schema"
 
+import { SKEU_STYLE_CSS, SKEU_STYLE_CSS_VARS } from "@/registry/skeu-style"
+
 import { themes } from "../_legacy-themes"
 import { blocks } from "./blocks/_registry"
 import { charts } from "./charts/_registry"
@@ -24,19 +26,8 @@ const NEW_YORK_V4_STYLE = {
   dependencies: ["class-variance-authority", "cn", "lucide-react", "radix-ui"],
   devDependencies: ["tw-animate-css", "shadcn"],
   registryDependencies: ["utils"],
-  css: {
-    '@import "tw-animate-css"': {},
-    '@import "shadcn/tailwind.css"': {},
-    "@layer base": {
-      "*": {
-        "@apply border-border outline-ring/50": {},
-      },
-      body: {
-        "@apply bg-background text-foreground": {},
-      },
-    },
-  },
-  cssVars: {},
+  css: SKEU_STYLE_CSS,
+  cssVars: SKEU_STYLE_CSS_VARS,
   files: [],
 }
 

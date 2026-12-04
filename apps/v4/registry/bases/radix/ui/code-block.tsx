@@ -8,7 +8,7 @@ import { Button } from "@/registry/bases/radix/ui/button"
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 const codeBlockVariants = cva(
-  "cn-code-block group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
+  "cn-code-block group/code-block relative flex w-full min-w-0 flex-col",
   {
     variants: {
       variant: {
@@ -84,7 +84,7 @@ function CodeBlockActions({
 
 function CodeBlockCopyButton({
   value,
-  variant = "ghost",
+  variant = "secondary",
   size = "icon-xs",
   className,
   onClick,

@@ -147,12 +147,16 @@ function ContextMenuSubTrigger({
 }
 
 function ContextMenuSubContent({
+  className,
   ...props
 }: React.ComponentProps<typeof ContextMenuContent>) {
   return (
     <ContextMenuContent
       data-slot="context-menu-sub-content"
-      className="cn-context-menu-subcontent cn-menu-target cn-menu-translucent"
+      className={cn(
+        "cn-context-menu-subcontent cn-menu-target cn-menu-translucent",
+        className
+      )}
       side="right"
       {...props}
     />

@@ -4,11 +4,13 @@ import * as React from "react"
 import { cn } from "cn"
 import { Slider as SliderPrimitive } from "radix-ui"
 
+export type SliderAccent = "graphite" | "orange" | "emerald"
+
 export interface SliderProps
   extends React.ComponentProps<typeof SliderPrimitive.Root> {
   showTicks?: boolean
   tickCount?: number
-  accent?: "graphite" | "orange" | "emerald"
+  accent?: SliderAccent
 }
 
 function Slider({
@@ -57,7 +59,7 @@ function Slider({
       )}
       {...props}
     >
-      {/* Whisper-faint Boss EQ-200 vertical flanking calibration hairlines */}
+      {/* Calibrated console flanking vertical measurement ticks */}
       {showTicks && isVertical && (
         <>
           <div
@@ -73,10 +75,10 @@ function Slider({
                   className={cn(
                     "block h-px rounded-full",
                     isCenter
-                      ? "w-[6px] bg-foreground/[0.24] dark:bg-white/[0.24]"
+                      ? "w-[6px] bg-foreground/[0.28] dark:bg-white/[0.28]"
                       : isEnd
-                        ? "w-[5px] bg-foreground/[0.17] dark:bg-white/[0.17]"
-                        : "w-[4px] bg-foreground/[0.11] dark:bg-white/[0.11]"
+                        ? "w-[5px] bg-foreground/[0.20] dark:bg-white/[0.20]"
+                        : "w-[4px] bg-foreground/[0.12] dark:bg-white/[0.12]"
                   )}
                 />
               )
@@ -95,10 +97,10 @@ function Slider({
                   className={cn(
                     "block h-px rounded-full",
                     isCenter
-                      ? "w-[6px] bg-foreground/[0.24] dark:bg-white/[0.24]"
+                      ? "w-[6px] bg-foreground/[0.28] dark:bg-white/[0.28]"
                       : isEnd
-                        ? "w-[5px] bg-foreground/[0.17] dark:bg-white/[0.17]"
-                        : "w-[4px] bg-foreground/[0.11] dark:bg-white/[0.11]"
+                        ? "w-[5px] bg-foreground/[0.20] dark:bg-white/[0.20]"
+                        : "w-[4px] bg-foreground/[0.12] dark:bg-white/[0.12]"
                   )}
                 />
               )
@@ -111,9 +113,8 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          "relative grow overflow-hidden rounded-full select-none",
-          "bg-[#CACBCE] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18),0_0.5px_0_rgba(255,255,255,0.92)]",
-          "dark:bg-[#0B0D11] dark:shadow-[inset_0_1.5px_2.5px_rgba(0,0,0,0.96),0_0.5px_0_rgba(255,255,255,0.065)]",
+          "skeu-slot relative grow overflow-hidden rounded-full select-none",
+          "dark:shadow-[inset_0_1.5px_2.5px_rgba(0,0,0,0.96),inset_0_0_0_0.5px_rgba(255,255,255,0.10),0_1px_0_rgba(255,255,255,0.08)]",
           "data-[orientation=horizontal]:h-[4px] data-[orientation=horizontal]:w-full",
           "data-[orientation=vertical]:h-full data-[orientation=vertical]:w-[4px]"
         )}
@@ -123,49 +124,63 @@ function Slider({
           className={cn(
             "absolute rounded-full select-none",
             "data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
-            accent === "graphite" && "bg-[#2E2F33] dark:bg-[#495059]",
-            accent === "orange" && "bg-[#D63B04]",
-            accent === "emerald" && "bg-[#2FA884] dark:bg-[#45C19F]"
+            accent === "graphite" &&
+              "bg-gradient-to-b from-[#3A3E47] to-[#23262C] dark:from-[#5C6470] dark:to-[#454B55]",
+            accent === "orange" &&
+              "bg-gradient-to-b from-[#F0581A] to-[#C63303]",
+            accent === "emerald" &&
+              "bg-gradient-to-b from-[#2FB88E] to-[#1E7C5F] dark:from-[#58D4B2] dark:to-[#34A887]"
           )}
         />
       </SliderPrimitive.Track>
 
-      {/* Two-Facet Machined Satin Aluminum Fader Cap floating over CNC slot */}
+      {/* Two-Facet Brushed Machined Aluminum Fader Cap with micro-knurled flanks & center score line */}
       {Array.from({ length: _values.length }, (_, index) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
           key={index}
           className={cn(
-            "relative flex shrink-0 cursor-grab items-center justify-center rounded-[5.5px] border-0 outline-none select-none",
+            "skeu-focus-halo relative flex shrink-0 cursor-grab items-center justify-center gap-[2px] rounded-[5px] border-0 outline-none select-none",
             "active:cursor-grabbing",
-            "transition-[box-shadow,filter] duration-120 ease-out",
-            isVertical ? "h-[14px] w-[26px]" : "h-[22px] w-[14px]",
-            // Borderless two-facet satin crown + lower bevel + rich downward floating cast shadow
-            "bg-[linear-gradient(180deg,#FFFFFF_0%,#F4F5F8_46%,#EAECEF_53%,#DDE0E6_100%)]",
-            "shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(0,0,0,0.11),inset_0_0_0_1px_rgba(17,20,28,0.075),0_3px_6px_rgba(0,0,0,0.18),0_8px_14px_-3px_rgba(0,0,0,0.14)]",
-            "active:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(0,0,0,0.13),inset_0_0_0_1px_rgba(17,20,28,0.09),0_4px_8px_rgba(0,0,0,0.22),0_10px_18px_-3px_rgba(0,0,0,0.18)]",
-            "dark:bg-[linear-gradient(180deg,#F2F5F9_0%,#DFE3EA_46%,#CED3DC_53%,#B8BEC9_100%)]",
-            "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(0,0,0,0.24),inset_0_0_0_1px_rgba(255,255,255,0.16),0_3px_7px_rgba(0,0,0,0.82),0_8px_16px_-3px_rgba(0,0,0,0.56)]",
-            "dark:active:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(0,0,0,0.28),inset_0_0_0_1px_rgba(255,255,255,0.20),0_4px_9px_rgba(0,0,0,0.90),0_10px_20px_-3px_rgba(0,0,0,0.65)]",
-            "focus-visible:ring-2 focus-visible:ring-foreground/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-[#45C19F]/60",
+            "transition-[box-shadow,transform] duration-120 ease-out",
+            isVertical ? "h-[14px] w-[26px] flex-col" : "h-[24px] w-[14px]",
+            "bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F5F8_46%,#E8EBF0_53%,#D9DDE4_100%)]",
+            "shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(17,22,32,0.13),inset_0_0_0_1px_rgba(17,22,32,0.09),0_3px_6px_rgba(17,22,32,0.18),0_8px_14px_-3px_rgba(17,22,32,0.14)]",
+            "active:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1.5px_0_rgba(17,22,32,0.16),inset_0_0_0_1px_rgba(17,22,32,0.12),0_4px_9px_rgba(17,22,32,0.24),0_10px_20px_-3px_rgba(17,22,32,0.18)]",
+            "dark:bg-[linear-gradient(180deg,#F2F5F9_0%,#DFE3EA_46%,#CCD2DC_53%,#B4BBC7_100%)]",
+            "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1.5px_0_rgba(0,0,0,0.26),inset_0_0_0_1px_rgba(255,255,255,0.18),0_3px_7px_rgba(0,0,0,0.84),0_8px_16px_-3px_rgba(0,0,0,0.58)]",
+            "dark:active:shadow-[inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-1.5px_0_rgba(0,0,0,0.30),inset_0_0_0_1px_rgba(255,255,255,0.24),0_4px_10px_rgba(0,0,0,0.92),0_10px_22px_-3px_rgba(0,0,0,0.68)]",
             "after:absolute after:-inset-2",
             "disabled:pointer-events-none disabled:opacity-50"
           )}
         >
-          {/* Crisp 1.5px Machined Dark Center Score Line + 1px Bright Micro-Highlight */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none block rounded-full bg-black/[0.15] dark:bg-black/30",
+              isVertical ? "h-px w-[11px]" : "h-[7px] w-px"
+            )}
+          />
           <span
             aria-hidden="true"
             className={cn(
               "pointer-events-none block rounded-full bg-[#232428] dark:bg-[#17191C]",
               isVertical
-                ? "h-[1.5px] w-[15px] shadow-[0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_1px_0_rgba(255,255,255,0.65)]"
-                : "h-[11px] w-[1.5px] shadow-[1px_0_0_rgba(255,255,255,0.75)] dark:shadow-[1px_0_0_rgba(255,255,255,0.65)]"
+                ? "h-[1.5px] w-[15px] shadow-[0_1px_0_rgba(255,255,255,0.78)] dark:shadow-[0_1px_0_rgba(255,255,255,0.68)]"
+                : "h-[12px] w-[1.5px] shadow-[1px_0_0_rgba(255,255,255,0.78)] dark:shadow-[1px_0_0_rgba(255,255,255,0.68)]"
+            )}
+          />
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none block rounded-full bg-black/[0.15] dark:bg-black/30",
+              isVertical ? "h-px w-[11px]" : "h-[7px] w-px"
             )}
           />
         </SliderPrimitive.Thumb>
       ))}
 
-      {/* Optional delicate horizontal calibration ticks */}
+      {/* Optional calibrated horizontal console ticks */}
       {showTicks && !isVertical && (
         <div
           aria-hidden="true"
@@ -180,10 +195,10 @@ function Slider({
                 className={cn(
                   "block w-px rounded-full",
                   isCenter
-                    ? "h-[6px] bg-foreground/[0.24] dark:bg-white/[0.24]"
+                    ? "h-[6px] bg-foreground/[0.28] dark:bg-white/[0.28]"
                     : isEnd
-                      ? "h-[5px] bg-foreground/[0.17] dark:bg-white/[0.17]"
-                      : "h-[4px] bg-foreground/[0.11] dark:bg-white/[0.11]"
+                      ? "h-[5px] bg-foreground/[0.20] dark:bg-white/[0.20]"
+                      : "h-[4px] bg-foreground/[0.12] dark:bg-white/[0.12]"
                 )}
               />
             )

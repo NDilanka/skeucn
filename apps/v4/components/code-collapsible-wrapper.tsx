@@ -43,8 +43,10 @@ export function CodeCollapsibleWrapper({
       >
         {children}
       </CollapsibleContent>
-      <CollapsibleTrigger className="absolute inset-x-0 -bottom-2 flex h-20 items-center justify-center rounded-b-lg bg-gradient-to-b from-code/70 to-code text-sm text-muted-foreground group-data-[state=open]/collapsible:hidden">
-        {isOpened ? "Collapse" : "Expand"}
+      <CollapsibleTrigger className="absolute inset-x-0 bottom-0 flex h-20 cursor-pointer items-end justify-center rounded-b-2xl bg-gradient-to-t from-code via-code/85 to-transparent pb-3 text-xs font-medium text-foreground group-data-[state=open]/collapsible:hidden">
+        <span className="skeu-surface skeu-press inline-flex h-7 items-center rounded-[7px] px-3 text-xs font-medium text-foreground">
+          {isOpened ? "Collapse" : "Expand"}
+        </span>
       </CollapsibleTrigger>
     </Collapsible>
   )

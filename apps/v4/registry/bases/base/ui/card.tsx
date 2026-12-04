@@ -8,7 +8,7 @@ function Card({
   ...props
 }: React.ComponentProps<"div"> & {
   size?: "default" | "sm"
-  surface?: "chassis" | "well"
+  surface?: "chassis" | "panel" | "well"
 }) {
   return (
     <div
@@ -16,8 +16,10 @@ function Card({
       data-size={size}
       data-surface={surface}
       className={cn(
-        "cn-card group/card flex flex-col",
-        surface === "well" && "skeu-well before:hidden",
+        "cn-card group/card relative flex flex-col",
+        surface === "chassis" && "cn-card-surface-chassis",
+        surface === "panel" && "cn-card-surface-panel",
+        surface === "well" && "cn-card-surface-well",
         className
       )}
       {...props}

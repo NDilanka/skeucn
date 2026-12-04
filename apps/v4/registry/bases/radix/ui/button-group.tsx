@@ -5,14 +5,14 @@ import { Slot } from "radix-ui"
 import { Separator } from "@/registry/bases/radix/ui/separator"
 
 const buttonGroupVariants = cva(
-  "cn-button-group group/button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+  "cn-button-group group/button-group flex w-fit items-stretch *:hover:relative *:hover:z-[1] *:active:relative *:active:z-10 *:focus-visible:relative *:focus-visible:z-10 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
   {
     variants: {
       orientation: {
         horizontal:
-          "cn-button-group-orientation-horizontal [&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0 [&>*:not(:last-child)]:rounded-r-none",
+          "cn-button-group-orientation-horizontal [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>[data-slot=button]:not(:first-child)]:-ml-px",
         vertical:
-          "cn-button-group-orientation-vertical flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
+          "cn-button-group-orientation-vertical flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>[data-slot=button]:not(:first-child)]:-mt-px",
       },
     },
     defaultVariants: {
@@ -48,6 +48,7 @@ function ButtonGroupText({
 
   return (
     <Comp
+      data-slot="button-group-text"
       className={cn(
         "cn-button-group-text flex items-center [&_svg]:pointer-events-none",
         className

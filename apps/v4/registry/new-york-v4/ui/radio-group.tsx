@@ -25,22 +25,14 @@ function RadioGroupItem({
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "peer relative aspect-square size-[17px] shrink-0 cursor-pointer rounded-full border-0 outline-none select-none",
-        "transition-[box-shadow,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        // Unchecked: carved circular recessed debossed well
-        "bg-gradient-to-b from-[#EAECEF] to-[#F3F4F6]",
-        "shadow-[inset_0_1.5px_2.5px_rgba(17,20,28,0.12),inset_0_0_0_1px_rgba(17,20,28,0.09),0_1px_0_rgba(255,255,255,0.96)]",
-        "dark:from-[#090A0C] dark:to-[#13161A]",
-        "dark:shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.85),inset_0_0_0_1px_rgba(255,255,255,0.075),0_1px_0_rgba(255,255,255,0.06)]",
-        // Checked: extrudes into satin matte charcoal (light) / satin pearl (dark)
-        "data-[state=checked]:from-[#3B3E46] data-[state=checked]:via-[#2C2F36] data-[state=checked]:to-[#1F2127]",
-        "data-[state=checked]:shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.20),inset_0_-1px_1px_rgba(0,0,0,0.42),inset_0_0_0_1px_rgba(0,0,0,0.24),0_1px_2px_rgba(17,20,28,0.20)]",
-        "dark:data-[state=checked]:from-[#EFF2F6] dark:data-[state=checked]:via-[#E3E7ED] dark:data-[state=checked]:to-[#D5DAE2]",
-        "dark:data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_1px_rgba(0,0,0,0.14),0_1px_2.5px_rgba(0,0,0,0.52)]",
-        // Focus & invalid & disabled
-        "focus-visible:ring-2 focus-visible:ring-foreground/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-[#45C19F]/60",
-        "aria-invalid:shadow-[inset_0_1.5px_2.5px_rgba(150,38,38,0.14),inset_0_0_0_1px_rgba(196,69,69,0.50),0_1px_0_rgba(255,255,255,0.94)]",
-        "dark:aria-invalid:shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.85),inset_0_0_0_1px_rgba(212,85,85,0.55),0_1px_0_rgba(255,255,255,0.05)]",
+        "peer skeu-well skeu-focus-halo relative aspect-square size-[17px] shrink-0 cursor-pointer rounded-full outline-none select-none",
+        "transition-[box-shadow,border-color,transform] duration-150 ease-[var(--skeu-ease-detent)]",
+        // Unmistakable milled circular socket rim in Dark mode
+        "dark:border-white/[0.14] dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.92),0_1px_0_rgba(255,255,255,0.09)]",
+        // Checked: anodized machined cap
+        "data-[state=checked]:skeu-keycap-primary",
+        // Invalid cavity tint
+        "aria-invalid:skeu-well-invalid",
         "disabled:cursor-not-allowed disabled:opacity-45",
         className
       )}
@@ -50,7 +42,7 @@ function RadioGroupItem({
         data-slot="radio-group-indicator"
         className="relative flex size-full items-center justify-center"
       >
-        <span className="size-[6px] rounded-full bg-[#F8F9FA] shadow-[0_0.5px_1px_rgba(0,0,0,0.35)] dark:bg-[#14161A] dark:shadow-[0_0.5px_1px_rgba(255,255,255,0.55)]" />
+        <span className="skeu-detent-pop size-[6px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#E8ECF2_65%,#C4CAD4_100%)] shadow-[0_1px_2px_rgba(0,0,0,0.45)] dark:bg-[radial-gradient(circle_at_35%_30%,#343A43_0%,#14161A_70%,#090A0D_100%)] dark:shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.22),0_0.5px_1px_rgba(255,255,255,0.65)]" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   )

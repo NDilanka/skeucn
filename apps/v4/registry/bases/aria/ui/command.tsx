@@ -49,10 +49,7 @@ function Command({
     <div
       data-slot="command"
       dir={dir}
-      className={cn(
-        "cn-command flex size-full flex-col overflow-hidden",
-        className
-      )}
+      className={cn("cn-command flex size-full flex-col", className)}
       style={style}
     >
       <Autocomplete {...props} filter={props.filter || contains}>
@@ -88,7 +85,7 @@ function CommandDialog({
       isOpen={open}
       onOpenChange={onOpenChange}
       className={cn(
-        "cn-command-dialog top-1/3 translate-y-0 overflow-hidden p-0",
+        "cn-command-dialog top-1/3 translate-y-0 p-0",
         className
       )}
       showCloseButton={showCloseButton}

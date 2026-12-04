@@ -203,7 +203,7 @@ function MenubarSeparator({
   return (
     <DropdownMenuSeparator
       data-slot="menubar-separator"
-      className={cn("cn-menubar-separator -mx-1 my-1 h-px", className)}
+      className={cn("cn-menubar-separator -mx-1 my-1", className)}
       {...props}
     />
   )

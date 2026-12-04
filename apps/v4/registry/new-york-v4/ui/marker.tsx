@@ -8,13 +8,12 @@ const markerVariants = cva(
   {
     variants: {
       variant: {
-        default: "",
+        default: "gap-2",
         separator: [
-          "before:mr-1 before:h-px before:min-w-0 before:flex-1 before:bg-black/[0.08] before:shadow-[0_1px_0_rgba(255,255,255,0.75)] dark:before:bg-white/[0.08] dark:before:shadow-[0_1px_0_rgba(255,255,255,0.035)]",
-          "after:ml-1 after:h-px after:min-w-0 after:flex-1 after:bg-black/[0.08] after:shadow-[0_1px_0_rgba(255,255,255,0.75)] dark:after:bg-white/[0.08] dark:after:shadow-[0_1px_0_rgba(255,255,255,0.035)]",
+          "before:mr-2 before:h-[2px] before:min-w-0 before:flex-1 before:bg-[linear-gradient(180deg,var(--skeu-seam-dark)_0_1px,var(--skeu-seam-light)_1px_2px)]",
+          "after:ml-2 after:h-[2px] after:min-w-0 after:flex-1 after:bg-[linear-gradient(180deg,var(--skeu-seam-dark)_0_1px,var(--skeu-seam-light)_1px_2px)]",
         ].join(" "),
-        border:
-          "border-b border-black/[0.08] pb-2 shadow-[0_1px_0_rgba(255,255,255,0.72)] dark:border-white/[0.08] dark:shadow-[0_1px_0_rgba(255,255,255,0.035)]",
+        border: "skeu-seam-bottom pb-2",
       },
     },
   }
@@ -47,7 +46,7 @@ function MarkerIcon({ className, ...props }: React.ComponentProps<"span">) {
       data-slot="marker-icon"
       aria-hidden="true"
       className={cn(
-        "size-4 shrink-0 text-muted-foreground/85 [&_svg:not([class*='size-'])]:size-4",
+        "skeu-surface inline-flex size-5 shrink-0 items-center justify-center rounded-full text-foreground/80 [&_svg:not([class*='size-'])]:size-3",
         className
       )}
       {...props}
@@ -60,7 +59,7 @@ function MarkerContent({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="marker-content"
       className={cn(
-        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:skeu-surface group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:rounded-full group-data-[variant=separator]/marker:px-2.5 group-data-[variant=separator]/marker:py-0.5 group-data-[variant=separator]/marker:text-center group-data-[variant=separator]/marker:text-[11px] group-data-[variant=separator]/marker:font-medium group-data-[variant=separator]/marker:tracking-[0.015em] group-data-[variant=separator]/marker:text-foreground/85 *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className
       )}
       {...props}

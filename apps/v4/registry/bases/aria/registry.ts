@@ -1,6 +1,7 @@
 import { registryItemSchema, type Registry } from "shadcn/schema"
 
 import { fonts } from "@/registry/fonts"
+import { SKEU_STYLE_CSS, SKEU_STYLE_CSS_VARS } from "@/registry/skeu-style"
 
 import { blocks } from "./blocks/_registry"
 import { components } from "./components/_registry"
@@ -21,19 +22,8 @@ const ARIA_STYLE = {
   ],
   devDependencies: ["tw-animate-css", "shadcn"],
   registryDependencies: ["utils"],
-  css: {
-    '@import "tw-animate-css"': {},
-    '@import "shadcn/tailwind.css"': {},
-    "@layer base": {
-      "*": {
-        "@apply border-border outline-ring/50": {},
-      },
-      body: {
-        "@apply bg-background text-foreground": {},
-      },
-    },
-  },
-  cssVars: {},
+  css: SKEU_STYLE_CSS,
+  cssVars: SKEU_STYLE_CSS_VARS,
   files: [],
 }
 

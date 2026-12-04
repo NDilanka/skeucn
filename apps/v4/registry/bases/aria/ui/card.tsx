@@ -4,13 +4,24 @@ import { cn } from "cn"
 function Card({
   className,
   size = "default",
+  surface = "chassis",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm"
+  surface?: "chassis" | "panel" | "well"
+}) {
   return (
     <div
       data-slot="card"
       data-size={size}
-      className={cn("cn-card group/card flex flex-col", className)}
+      data-surface={surface}
+      className={cn(
+        "cn-card group/card relative flex flex-col",
+        surface === "chassis" && "cn-card-surface-chassis",
+        surface === "panel" && "cn-card-surface-panel",
+        surface === "well" && "cn-card-surface-well",
+        className
+      )}
       {...props}
     />
   )

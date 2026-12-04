@@ -20,30 +20,27 @@ const bubbleVariants = cva(
       variant: {
         default: [
           "*:data-[slot=bubble-content]:border-0",
-          "*:data-[slot=bubble-content]:bg-gradient-to-b *:data-[slot=bubble-content]:from-[#3B3E46] *:data-[slot=bubble-content]:via-[#2C2F36] *:data-[slot=bubble-content]:to-[#1F2127] *:data-[slot=bubble-content]:text-[#F8F9FA]",
-          "*:data-[slot=bubble-content]:shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.18),inset_0_-1px_1px_rgba(0,0,0,0.42),inset_0_0_0_1px_rgba(0,0,0,0.24),0_1px_2px_rgba(17,20,28,0.18),0_4px_10px_-3px_rgba(17,20,28,0.16)]",
-          "dark:*:data-[slot=bubble-content]:from-[#EFF2F6] dark:*:data-[slot=bubble-content]:via-[#E3E7ED] dark:*:data-[slot=bubble-content]:to-[#D5DAE2] dark:*:data-[slot=bubble-content]:text-[#14161A]",
-          "dark:*:data-[slot=bubble-content]:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_1px_rgba(0,0,0,0.14),inset_0_0_0_1px_rgba(255,255,255,0.22),0_1.5px_3px_rgba(0,0,0,0.44)]",
-          "[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-105",
+          "*:data-[slot=bubble-content]:bg-[image:var(--skeu-primary-bg)] *:data-[slot=bubble-content]:text-[var(--skeu-primary-fg)] *:data-[slot=bubble-content]:shadow-[var(--skeu-primary-shadow)]",
+          "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[image:var(--skeu-primary-bg-hover)]",
         ].join(" "),
         secondary: [
           "*:data-[slot=bubble-content]:skeu-surface *:data-[slot=bubble-content]:text-secondary-foreground",
-          "[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-[0.98] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-110",
+          "[&>[data-slot=bubble-content]:is(button,a):hover]:skeu-surface-hover",
         ].join(" "),
         muted: [
           "*:data-[slot=bubble-content]:skeu-well *:data-[slot=bubble-content]:text-foreground",
-          "[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-[0.98] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-110",
+          "[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-[0.985] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-110",
         ].join(" "),
         tinted:
-          "*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] *:data-[slot=bubble-content]:text-foreground dark:*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)]",
+          "*:data-[slot=bubble-content]:border *:data-[slot=bubble-content]:border-[#228B6B]/25 *:data-[slot=bubble-content]:bg-[#228B6B]/[0.09] *:data-[slot=bubble-content]:text-foreground *:data-[slot=bubble-content]:shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_1px_3px_rgba(17,22,32,0.06)] dark:*:data-[slot=bubble-content]:border-[#45C19F]/30 dark:*:data-[slot=bubble-content]:bg-[#17282A] dark:*:data-[slot=bubble-content]:shadow-[inset_0_1px_0_rgba(69,193,159,0.18),0_2px_6px_rgba(0,0,0,0.42)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#228B6B]/[0.14] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#1D3335]",
         outline: [
           "*:data-[slot=bubble-content]:skeu-chassis *:data-[slot=bubble-content]:text-foreground",
-          "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-black/[0.03] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-white/[0.04]",
+          "[&>[data-slot=bubble-content]:is(button,a):hover]:skeu-surface-hover",
         ].join(" "),
         ghost:
           "border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:border-0 *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 *:data-[slot=bubble-content]:shadow-none [&>[data-slot=bubble-content]:is(button,a):hover]:bg-black/[0.035] [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-white/[0.045]",
         destructive:
-          "*:data-[slot=bubble-content]:border *:data-[slot=bubble-content]:border-[#C93535]/20 *:data-[slot=bubble-content]:bg-[#C93535]/[0.08] *:data-[slot=bubble-content]:text-[#A82828] dark:*:data-[slot=bubble-content]:border-[#D44040]/28 dark:*:data-[slot=bubble-content]:bg-[#D44040]/[0.16] dark:*:data-[slot=bubble-content]:text-[#EE7878] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#C93535]/[0.14] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#D44040]/[0.24]",
+          "*:data-[slot=bubble-content]:border *:data-[slot=bubble-content]:border-[#C43030]/25 *:data-[slot=bubble-content]:bg-gradient-to-b *:data-[slot=bubble-content]:from-[#FCF5F5] *:data-[slot=bubble-content]:to-[#F5EAEA] *:data-[slot=bubble-content]:text-[#A22222] *:data-[slot=bubble-content]:shadow-[inset_0_1px_0_rgba(255,255,255,0.88),inset_3px_0_0_var(--skeu-crimson),0_1px_3px_rgba(17,22,32,0.06)] dark:*:data-[slot=bubble-content]:border-[#E04F4F]/30 dark:*:data-[slot=bubble-content]:from-[#261A1C] dark:*:data-[slot=bubble-content]:to-[#1C1315] dark:*:data-[slot=bubble-content]:text-[#F48A8A] dark:*:data-[slot=bubble-content]:shadow-[inset_0_1px_0_rgba(255,220,220,0.09),inset_3px_0_0_var(--skeu-crimson),0_2px_6px_rgba(0,0,0,0.44)] [&>[data-slot=bubble-content]:is(button,a):hover]:brightness-[0.985] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:brightness-110",
       },
     },
     defaultVariants: {
@@ -85,7 +82,7 @@ function BubbleContent({
     <Comp
       data-slot="bubble-content"
       className={cn(
-        "w-fit max-w-full min-w-0 overflow-hidden rounded-2xl px-3.5 py-2 text-[0.875rem] leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-[background-color,box-shadow,filter] [button,a]:outline-none [button,a]:focus-visible:ring-2 [button,a]:focus-visible:ring-ring/45",
+        "skeu-focus-halo w-fit max-w-full min-w-0 rounded-2xl px-3.5 py-2.5 text-[0.875rem] leading-relaxed wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-[transform,box-shadow,border-color,opacity] [button,a]:outline-none",
         className
       )}
       {...props}
@@ -94,7 +91,7 @@ function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-  "skeu-surface absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full border-0 px-1.5 py-0.5 text-sm ring-2 ring-background has-[button]:p-0",
+  "skeu-surface absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full px-1.5 py-0.5 text-sm has-[button]:p-0",
   {
     variants: {
       side: {

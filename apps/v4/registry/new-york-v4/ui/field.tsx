@@ -115,9 +115,9 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-[12px] has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-black/[0.075] has-[>[data-slot=field]]:bg-gradient-to-b has-[>[data-slot=field]]:from-[#FFFFFF] has-[>[data-slot=field]]:to-[#F5F6F8] has-[>[data-slot=field]]:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(17,20,28,0.05)] has-[>[data-slot=field]]:transition-[border-color,box-shadow] has-[>[data-slot=field]]:duration-150 dark:has-[>[data-slot=field]]:border-white/[0.075] dark:has-[>[data-slot=field]]:from-[#262A30] dark:has-[>[data-slot=field]]:to-[#1F2328] dark:has-[>[data-slot=field]]:shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_2px_6px_rgba(0,0,0,0.38)] [&>*]:data-[slot=field]:p-4",
-        "has-data-[state=checked]:border-black/[0.26] has-data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_6px_rgba(17,20,28,0.08)] dark:has-data-[state=checked]:border-[#45C19F]/65 dark:has-data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_10px_rgba(0,0,0,0.45)]",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-45",
+        "has-[>[data-slot=field]]:skeu-surface has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-[12px] has-[>[data-slot=field]]:transition-[border-color,box-shadow,opacity] has-[>[data-slot=field]]:duration-150 has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:skeu-surface-hover has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-[var(--skeu-focus-ring)] [&>*]:data-[slot=field]:p-4",
+        "has-data-[state=checked]:ring-1 has-data-[state=checked]:ring-black/[0.24] dark:has-data-[state=checked]:ring-[var(--skeu-emerald)]/65 dark:has-data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_0_0_1px_rgba(69,193,159,0.28),0_4px_12px_rgba(0,0,0,0.48)]",
         className
       )}
       {...props}
@@ -130,7 +130,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-[0.8125rem] leading-snug font-medium text-foreground group-data-[disabled=true]/field:opacity-50",
+        "flex w-fit items-center gap-2 text-[0.8125rem] leading-snug font-medium text-foreground group-data-[disabled=true]/field:opacity-45",
         className
       )}
       {...props}
@@ -165,15 +165,15 @@ function FieldSeparator({
       data-slot="field-separator"
       data-content={!!children}
       className={cn(
-        "relative -my-2 h-5 text-xs group-data-[variant=outline]/field-group:-mb-2",
+        "relative -my-2 flex h-5 items-center text-xs group-data-[variant=outline]/field-group:-mb-2",
         className
       )}
       {...props}
     >
-      <Separator className="absolute inset-0 top-1/2" />
+      <Separator className="skeu-seam-h absolute inset-x-0 top-1/2 -translate-y-1/2" />
       {children && (
         <span
-          className="relative mx-auto block w-fit bg-[var(--skeu-panel)] px-2 text-muted-foreground"
+          className="skeu-surface relative mx-auto block w-fit rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-[0.02em] text-muted-foreground"
           data-slot="field-separator-content"
         >
           {children}
@@ -227,7 +227,7 @@ function FieldError({
       role="alert"
       data-slot="field-error"
       className={cn(
-        "text-xs font-medium text-[#B82C2C] dark:text-[#F07878]",
+        "relative pl-3.5 text-xs font-medium text-destructive before:absolute before:top-[0.42em] before:left-0.5 before:size-[5px] before:rounded-full before:bg-[var(--skeu-led-red)] before:shadow-[0_0_5px_rgba(224,79,79,0.55)]",
         className
       )}
       {...props}

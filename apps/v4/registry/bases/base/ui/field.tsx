@@ -146,10 +146,10 @@ function FieldSeparator({
       className={cn("cn-field-separator relative", className)}
       {...props}
     >
-      <Separator className="absolute inset-0 top-1/2" />
+      <Separator className="absolute inset-x-0 top-1/2 -translate-y-1/2" />
       {children && (
         <span
-          className="cn-field-separator-content relative mx-auto block w-fit bg-background"
+          className="cn-field-separator-content relative mx-auto block w-fit"
           data-slot="field-separator-content"
         >
           {children}
@@ -202,7 +202,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("cn-field-error font-normal", className)}
+      className={cn("cn-field-error", className)}
       {...props}
     >
       {content}

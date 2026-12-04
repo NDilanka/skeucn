@@ -54,7 +54,7 @@ export function ComponentPreviewTabs({
       data-slot="component-preview"
       data-not-typeset
       className={cn(
-        "group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border",
+        "group skeu-chassis relative mt-4 mb-12 flex flex-col rounded-2xl",
         className
       )}
       {...props}
@@ -124,7 +124,7 @@ export function ComponentPreviewTabs({
         <div
           data-slot="code"
           data-mobile-code-visible={isMobileCodeVisible}
-          className="relative overflow-hidden **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[mobile-code-visible=true]:**:data-[slot=copy-button]:flex [&_[data-rehype-pretty-code-figure]]:m-0! [&_[data-rehype-pretty-code-figure]]:rounded-t-none [&_[data-rehype-pretty-code-figure]]:border-t [&_pre]:max-h-72"
+          className="relative overflow-hidden rounded-b-2xl **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[mobile-code-visible=true]:**:data-[slot=copy-button]:flex [&_[data-rehype-pretty-code-figure]]:m-0! [&_[data-rehype-pretty-code-figure]]:rounded-t-none [&_[data-rehype-pretty-code-figure]]:border-x-0 [&_[data-rehype-pretty-code-figure]]:border-b-0 [&_[data-rehype-pretty-code-figure]]:border-t [&_pre]:max-h-72"
         >
           {isMobileCodeVisible ? (
             <>
@@ -148,21 +148,21 @@ export function ComponentPreviewTabs({
               {source}
             </>
           ) : (
-            <div className="relative">
+            <div className="relative [&_pre]:min-h-32 [&_pre]:pb-14">
               {sourcePreview}
-              <div className="absolute inset-0 flex items-center justify-center pb-4">
+              <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-3">
                 <div
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, var(--color-code), color-mix(in oklab, var(--color-code) 60%, transparent), transparent)",
+                      "linear-gradient(to top, var(--color-code) 34%, color-mix(in oklab, var(--color-code) 82%, transparent) 66%, transparent 100%)",
                   }}
                 />
                 <Button
                   type="button"
                   size="sm"
-                  variant="outline"
-                  className="relative z-10 rounded-lg bg-background text-foreground shadow-none hover:bg-muted dark:bg-background dark:text-foreground dark:hover:bg-muted"
+                  variant="secondary"
+                  className="pointer-events-auto relative z-10 h-7 rounded-[7px] px-3 text-xs"
                   onClick={() => {
                     setIsMobileCodeVisible(true)
                   }}

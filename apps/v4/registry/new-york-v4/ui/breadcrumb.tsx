@@ -3,8 +3,15 @@ import { cn } from "cn"
 import { ChevronRight, MoreHorizontal } from "lucide-react"
 import { Slot } from "radix-ui"
 
-function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
+function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+  return (
+    <nav
+      aria-label="breadcrumb"
+      data-slot="breadcrumb"
+      className={cn(className)}
+      {...props}
+    />
+  )
 }
 
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
@@ -43,7 +50,7 @@ function BreadcrumbLink({
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        "rounded-sm transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/35",
+        "skeu-focus-halo rounded-[6px] px-1.5 py-0.5 transition-[box-shadow,color,background-color] duration-150 outline-none hover:bg-black/[0.045] hover:text-foreground dark:hover:bg-white/[0.06]",
         className
       )}
       {...props}
@@ -58,7 +65,10 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("font-medium tracking-[-0.01em] text-foreground", className)}
+      className={cn(
+        "skeu-surface inline-flex items-center rounded-[6px] px-2 py-0.5 text-[0.78rem] font-medium tracking-[-0.01em] text-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -74,7 +84,7 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("text-muted-foreground/55 [&>svg]:size-3.5", className)}
+      className={cn("text-muted-foreground/65 [&>svg]:size-3.5", className)}
       {...props}
     >
       {children ?? <ChevronRight />}
@@ -92,12 +102,12 @@ function BreadcrumbEllipsis({
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "flex size-8 items-center justify-center rounded-md text-muted-foreground/80",
+        "skeu-well flex size-6 items-center justify-center rounded-[6px] text-muted-foreground",
         className
       )}
       {...props}
     >
-      <MoreHorizontal className="size-4" />
+      <MoreHorizontal className="size-3.5" />
       <span className="sr-only">More</span>
     </span>
   )

@@ -27,7 +27,10 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex flex-row items-center gap-1", className)}
+      className={cn(
+        "skeu-well inline-flex flex-row items-center gap-1.5 rounded-[12px] p-1",
+        className
+      )}
       {...props}
     />
   )
@@ -58,13 +61,10 @@ function PaginationLink({
           variant: "ghost",
           size,
         }),
+        "skeu-press skeu-focus-halo relative font-mono tabular-nums",
         isActive && [
-          "border-0 bg-gradient-to-b from-[#FFFFFF] via-[#F9FAFC] to-[#EFF1F5] text-[#1D1F23]",
-          "shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(17,20,28,0.06),inset_0_0_0_1px_rgba(17,20,28,0.08),0_1px_2px_rgba(17,20,28,0.07),0_3px_7px_-2px_rgba(17,20,28,0.055)]",
-          "hover:from-[#FFFFFF] hover:via-[#FCFDFF] hover:to-[#F3F5F8] hover:text-[#1D1F23]",
-          "dark:from-[#30353C] dark:via-[#282D33] dark:to-[#22262C] dark:text-[#F4F6F8]",
-          "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.36),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1.5px_3px_rgba(0,0,0,0.44),0_4px_10px_-2px_rgba(0,0,0,0.36)]",
-          "dark:hover:from-[#373D45] dark:hover:via-[#2E343B] dark:hover:to-[#272C32] dark:hover:text-[#F4F6F8]",
+          "skeu-keycap-primary skeu-keycap-dish",
+          "before:pointer-events-none before:absolute before:bottom-1 before:left-1/2 before:size-1 before:-translate-x-1/2 before:rounded-full before:bg-(--skeu-accent) dark:before:bg-(--skeu-emerald)",
         ],
         className
       )}
@@ -81,7 +81,10 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pl-2.5", className)}
+      className={cn(
+        "skeu-surface skeu-keycap-dish hover:skeu-surface-hover active:skeu-surface-active gap-1 px-2.5 font-sans sm:pl-2.5",
+        className
+      )}
       {...props}
     >
       <ChevronLeftIcon />
@@ -98,7 +101,10 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("gap-1 px-2.5 sm:pr-2.5", className)}
+      className={cn(
+        "skeu-surface skeu-keycap-dish hover:skeu-surface-hover active:skeu-surface-active gap-1 px-2.5 font-sans sm:pr-2.5",
+        className
+      )}
       {...props}
     >
       <span className="hidden sm:block">Next</span>
@@ -116,7 +122,7 @@ function PaginationEllipsis({
       aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex size-9 items-center justify-center text-muted-foreground/80",
+        "flex size-8 items-center justify-center text-muted-foreground",
         className
       )}
       {...props}

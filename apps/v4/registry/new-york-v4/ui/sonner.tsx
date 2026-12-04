@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "cn"
 import {
   CircleCheckIcon,
   InfoIcon,
@@ -19,13 +20,13 @@ const Toaster = ({ toastOptions, style, ...props }: ToasterProps) => {
       className="toaster group"
       icons={{
         success: (
-          <CircleCheckIcon className="size-4 text-[#2FA884] dark:text-[#45C19F]" />
+          <CircleCheckIcon className="size-4 text-[var(--skeu-emerald)]" />
         ),
-        info: <InfoIcon className="size-4 text-foreground/75" />,
-        warning: <TriangleAlertIcon className="size-4 text-[#E24608]" />,
-        error: (
-          <OctagonXIcon className="size-4 text-[#C93535] dark:text-[#F07878]" />
+        info: <InfoIcon className="size-4 text-[var(--skeu-accent)]" />,
+        warning: (
+          <TriangleAlertIcon className="size-4 text-[var(--skeu-amber)]" />
         ),
+        error: <OctagonXIcon className="size-4 text-[var(--skeu-crimson)]" />,
         loading: (
           <Loader2Icon className="size-4 animate-spin text-muted-foreground" />
         ),
@@ -33,23 +34,39 @@ const Toaster = ({ toastOptions, style, ...props }: ToasterProps) => {
       toastOptions={{
         ...toastOptions,
         classNames: {
-          toast:
-            "group toast skeu-chassis rounded-[12px]! border! border-black/[0.075]! bg-gradient-to-b! from-[#FFFFFF]! via-[#F9FAFC]! to-[#F3F4F7]! text-foreground! shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_12px_rgba(17,20,28,0.08),0_14px_30px_-8px_rgba(17,20,28,0.14)]! dark:border-white/[0.085]! dark:from-[#262B31]! dark:via-[#21252A]! dark:to-[#1C2024]! dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_14px_rgba(0,0,0,0.52),0_18px_38px_-10px_rgba(0,0,0,0.68)]!",
-          title: "text-[0.8125rem]! font-medium! tracking-[-0.01em]!",
-          description: "text-xs! text-muted-foreground!",
-          actionButton:
-            "rounded-[7px]! border-0! bg-gradient-to-b! from-[#3B3E46]! to-[#1F2127]! text-[#F8F9FA]! font-medium! shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(17,20,28,0.22)]! dark:from-[#EFF2F6]! dark:to-[#D5DAE2]! dark:text-[#14161A]!",
-          cancelButton:
-            "rounded-[7px]! border! border-black/[0.09]! bg-transparent! text-foreground/80! dark:border-white/[0.10]!",
           ...toastOptions?.classNames,
+          toast: cn(
+            "group toast skeu-chassis skeu-grain skeu-annunciator skeu-focus-halo rounded-2xl! pl-5! text-popover-foreground! [--skeu-annunciator-color:var(--skeu-emerald)] [--skeu-annunciator-glow:rgba(69,193,159,0.45)] data-[type=error]:[--skeu-annunciator-color:var(--skeu-led-red)] data-[type=error]:[--skeu-annunciator-glow:rgba(224,79,79,0.55)] data-[type=info]:[--skeu-annunciator-color:var(--skeu-accent)] data-[type=info]:[--skeu-annunciator-glow:rgba(226,70,8,0.45)] data-[type=success]:[--skeu-annunciator-color:var(--skeu-led-emerald)] data-[type=success]:[--skeu-annunciator-glow:rgba(69,193,159,0.55)] data-[type=warning]:[--skeu-annunciator-color:var(--skeu-led-amber)] data-[type=warning]:[--skeu-annunciator-glow:rgba(240,166,54,0.55)]",
+            toastOptions?.classNames?.toast
+          ),
+          title: cn(
+            "text-[0.8125rem] font-medium tracking-[-0.01em] text-foreground",
+            toastOptions?.classNames?.title
+          ),
+          description: cn(
+            "text-xs leading-relaxed text-muted-foreground",
+            toastOptions?.classNames?.description
+          ),
+          actionButton: cn(
+            "skeu-keycap-primary skeu-press h-7 rounded-[7px] px-2.5 text-xs font-medium",
+            toastOptions?.classNames?.actionButton
+          ),
+          cancelButton: cn(
+            "skeu-surface skeu-press h-7 rounded-[7px] px-2.5 text-xs font-medium text-foreground",
+            toastOptions?.classNames?.cancelButton
+          ),
+          closeButton: cn(
+            "skeu-surface skeu-press skeu-focus-halo size-6 rounded-full text-muted-foreground hover:text-foreground",
+            toastOptions?.classNames?.closeButton
+          ),
         },
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
+          "--normal-bg": "var(--skeu-panel)",
           "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "12px",
+          "--normal-border": "var(--skeu-chassis-border)",
+          "--border-radius": "16px",
           ...style,
         } as React.CSSProperties
       }

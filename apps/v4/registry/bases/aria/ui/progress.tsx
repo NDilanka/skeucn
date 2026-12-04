@@ -9,10 +9,13 @@ import {
   type ProgressBarProps as ProgressPrimitiveProps,
 } from "react-aria-components"
 
+export type ProgressAccent = "graphite" | "emerald" | "orange"
+
 type ProgressContextValue = {
   percentage?: number
   isIndeterminate: boolean
   valueText?: string
+  accent?: ProgressAccent
 }
 
 const ProgressContext = React.createContext<ProgressContextValue | null>(null)
@@ -31,12 +34,13 @@ function ProgressContent({
   percentage,
   isIndeterminate,
   valueText,
+  accent,
 }: ProgressContextValue & {
   children?: React.ReactNode
 }) {
   const context = React.useMemo(
-    () => ({ percentage, isIndeterminate, valueText }),
-    [percentage, isIndeterminate, valueText]
+    () => ({ percentage, isIndeterminate, valueText, accent }),
+    [percentage, isIndeterminate, valueText, accent]
   )
 
   return (
@@ -49,17 +53,23 @@ function ProgressContent({
   )
 }
 
+export interface ProgressProps
+  extends Omit<ProgressPrimitiveProps, "children" | "className"> {
+  children?: React.ReactNode
+  className?: string
+  accent?: ProgressAccent
+}
+
 function Progress({
   className,
   children,
+  accent = "graphite",
   ...props
-}: Omit<ProgressPrimitiveProps, "children" | "className"> & {
-  children?: React.ReactNode
-  className?: string
-}) {
+}: ProgressProps) {
   return (
     <ProgressPrimitive
       data-slot="progress"
+      data-accent={accent}
       className={cn("cn-progress-root flex flex-wrap gap-3", className)}
       {...props}
     >
@@ -68,6 +78,7 @@ function Progress({
           percentage={percentage}
           valueText={valueText}
           isIndeterminate={isIndeterminate}
+          accent={accent}
         >
           {children}
         </ProgressContent>
@@ -76,7 +87,11 @@ function Progress({
   )
 }
 
-function ProgressTrack({ className, ...props }: React.ComponentProps<"span">) {
+function ProgressTrack({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
@@ -85,7 +100,14 @@ function ProgressTrack({ className, ...props }: React.ComponentProps<"span">) {
       )}
       data-slot="progress-track"
       {...props}
-    />
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        data-slot="progress-ticks"
+        className="cn-progress-ticks pointer-events-none absolute inset-0 rounded-full"
+      />
+    </span>
   )
 }
 
@@ -94,12 +116,16 @@ function ProgressIndicator({
   style,
   ...props
 }: React.ComponentProps<"span">) {
-  const { percentage, isIndeterminate } = useProgress()
+  const { percentage, isIndeterminate, accent } = useProgress()
 
   return (
     <span
       data-slot="progress-indicator"
-      className={cn("cn-progress-indicator h-full transition-all", className)}
+      data-accent={accent}
+      className={cn(
+        "cn-progress-indicator h-full transition-[width,transform] duration-300 ease-[var(--skeu-ease-detent)]",
+        className
+      )}
       style={{
         ...style,
         width: `${isIndeterminate ? 100 : (percentage ?? 0)}%`,

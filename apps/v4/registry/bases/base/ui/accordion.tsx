@@ -33,30 +33,36 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "cn-accordion-trigger group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          "cn-accordion-trigger group/accordion-trigger relative flex flex-1 cursor-pointer items-center justify-between border border-transparent transition-[box-shadow,opacity,transform,color] duration-150 outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50",
           className
         )}
         {...props}
       >
         {children}
-        <IconPlaceholder
-          lucide="ChevronDownIcon"
-          tabler="IconChevronDown"
-          data-slot="accordion-trigger-icon"
-          hugeicons="ArrowDown01Icon"
-          phosphor="CaretDownIcon"
-          remixicon="RiArrowDownSLine"
-          className="cn-accordion-trigger-icon pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-        />
-        <IconPlaceholder
-          lucide="ChevronUpIcon"
-          tabler="IconChevronUp"
-          data-slot="accordion-trigger-icon"
-          hugeicons="ArrowUp01Icon"
-          phosphor="CaretUpIcon"
-          remixicon="RiArrowUpSLine"
-          className="cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
-        />
+        <span
+          aria-hidden="true"
+          data-slot="accordion-trigger-badge"
+          className="cn-accordion-trigger-badge pointer-events-none ml-auto inline-flex shrink-0 items-center justify-center"
+        >
+          <IconPlaceholder
+            lucide="ChevronDownIcon"
+            tabler="IconChevronDown"
+            data-slot="accordion-trigger-icon"
+            hugeicons="ArrowDown01Icon"
+            phosphor="CaretDownIcon"
+            remixicon="RiArrowDownSLine"
+            className="pointer-events-none ml-0! size-3.5 shrink-0 group-aria-expanded/accordion-trigger:hidden"
+          />
+          <IconPlaceholder
+            lucide="ChevronUpIcon"
+            tabler="IconChevronUp"
+            data-slot="accordion-trigger-icon"
+            hugeicons="ArrowUp01Icon"
+            phosphor="CaretUpIcon"
+            remixicon="RiArrowUpSLine"
+            className="pointer-events-none ml-0! hidden size-3.5 shrink-0 group-aria-expanded/accordion-trigger:inline"
+          />
+        </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

@@ -7,16 +7,20 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
 import { toggleVariants } from "@/registry/bases/radix/ui/toggle"
 
+export type ToggleAccent = "graphite" | "orange" | "emerald"
+
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number
     orientation?: "horizontal" | "vertical"
+    accent?: ToggleAccent
   }
 >({
   size: "default",
   variant: "default",
   spacing: 2,
   orientation: "horizontal",
+  accent: "graphite",
 })
 
 function ToggleGroup({
@@ -25,12 +29,14 @@ function ToggleGroup({
   size,
   spacing = 2,
   orientation = "horizontal",
+  accent = "graphite",
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
   VariantProps<typeof toggleVariants> & {
     spacing?: number
     orientation?: "horizontal" | "vertical"
+    accent?: ToggleAccent
   }) {
   return (
     <ToggleGroupPrimitive.Root
@@ -39,15 +45,16 @@ function ToggleGroup({
       data-size={size}
       data-spacing={spacing}
       data-orientation={orientation}
+      data-accent={accent}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "cn-toggle-group group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] border-0 data-vertical:flex-col data-vertical:items-stretch",
+        "cn-toggle-group group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
         className
       )}
       {...props}
     >
       <ToggleGroupContext.Provider
-        value={{ variant, size, spacing, orientation }}
+        value={{ variant, size, spacing, orientation, accent }}
       >
         {children}
       </ToggleGroupContext.Provider>
@@ -60,12 +67,18 @@ function ToggleGroupItem({
   children,
   variant = "default",
   size = "default",
+  accent: propAccent,
+  showLed = false,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
-  VariantProps<typeof toggleVariants>) {
+  VariantProps<typeof toggleVariants> & {
+    accent?: ToggleAccent
+    showLed?: boolean
+  }) {
   const context = React.useContext(ToggleGroupContext)
   const resolvedVariant = context.variant || variant
   const resolvedSize = context.size || size
+  const resolvedAccent = propAccent ?? context.accent ?? "graphite"
 
   return (
     <ToggleGroupPrimitive.Item
@@ -73,9 +86,9 @@ function ToggleGroupItem({
       data-variant={resolvedVariant}
       data-size={resolvedSize}
       data-spacing={context.spacing}
+      data-accent={resolvedAccent}
       className={cn(
-        "cn-toggle-group-item shrink-0 transition-[box-shadow,transform,opacity] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] focus:z-10 focus-visible:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
-        resolvedVariant !== "outline" && "border-0",
+        "cn-toggle-group-item group/keycap shrink-0 focus:z-10 focus-visible:z-10 active:z-10",
         toggleVariants({
           variant: resolvedVariant,
           size: resolvedSize,
@@ -84,6 +97,21 @@ function ToggleGroupItem({
       )}
       {...props}
     >
+      {showLed && (
+        <span
+          aria-hidden="true"
+          data-slot="toggle-group-led"
+          className={cn(
+            "skeu-led size-[4.5px] shrink-0 rounded-full bg-[var(--skeu-led-off-bg)] shadow-[var(--skeu-led-off-shadow)]",
+            resolvedAccent === "graphite" &&
+              "group-data-[state=on]/keycap:bg-foreground/80 group-data-[state=on]/keycap:shadow-none",
+            resolvedAccent === "emerald" &&
+              "group-data-[state=on]/keycap:skeu-led-emerald",
+            resolvedAccent === "orange" &&
+              "group-data-[state=on]/keycap:skeu-led-orange"
+          )}
+        />
+      )}
       {children}
     </ToggleGroupPrimitive.Item>
   )

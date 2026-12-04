@@ -244,7 +244,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex h-full w-full flex-col bg-gradient-to-b from-[#F5F5F7] to-[#EFEFF2] group-data-[variant=floating]:skeu-chassis group-data-[variant=floating]:rounded-2xl dark:from-[#1D2025] dark:to-[#171A1E]"
+          className="flex h-full w-full flex-col bg-sidebar group-data-[variant=floating]:skeu-chassis group-data-[variant=floating]:skeu-grain group-data-[variant=floating]:rounded-2xl"
         >
           {children}
         </div>
@@ -266,7 +266,10 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={cn("size-7", className)}
+      className={cn(
+        "skeu-surface skeu-press skeu-focus-halo size-7 rounded-[7px]",
+        className
+      )}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
@@ -291,7 +294,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       onClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
-        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-sidebar-border sm:flex",
+        "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-[transform,opacity,background-color] ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] hover:after:bg-(--skeu-accent)/40 dark:hover:after:bg-(--skeu-emerald)/45 sm:flex",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
         "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
         "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
@@ -310,7 +313,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
       data-slot="sidebar-inset"
       className={cn(
         "relative flex w-full flex-1 flex-col bg-background",
-        "md:peer-data-[variant=inset]:skeu-chassis md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-2xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "md:peer-data-[variant=inset]:skeu-chassis md:peer-data-[variant=inset]:skeu-grain md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-2xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -326,7 +329,7 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("h-8 w-full", className)}
+      className={cn("skeu-well focus-visible:skeu-well-focus h-8 w-full", className)}
       {...props}
     />
   )
@@ -362,7 +365,7 @@ function SidebarSeparator({
     <Separator
       data-slot="sidebar-separator"
       data-sidebar="separator"
-      className={cn("mx-2 w-auto bg-sidebar-border", className)}
+      className={cn("mx-2 w-auto", className)}
       {...props}
     />
   )
@@ -374,7 +377,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-x-hidden",
         className
       )}
       {...props}
@@ -405,7 +408,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "skeu-focus-halo flex h-8 shrink-0 items-center rounded-[7px] px-2 text-[10.5px] font-semibold tracking-[0.07em] text-muted-foreground uppercase outline-hidden transition-[margin,opacity] duration-200 ease-linear [&>svg]:size-4 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
       )}
@@ -475,16 +478,13 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 
 const sidebarMenuButtonVariants = cva(
   [
-    "peer/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-[8px] border-0 p-2 text-left text-[0.8125rem] ring-sidebar-ring outline-hidden transition-[width,height,padding,background-color,box-shadow,color] duration-150",
+    "peer/menu-button skeu-press skeu-focus-halo relative flex w-full cursor-pointer items-center gap-2 rounded-[8px] border-0 p-2 text-left text-[0.8125rem] outline-hidden transition-[width,height,padding,background-color,box-shadow,color] duration-150",
     "group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
-    "text-sidebar-foreground/80 hover:bg-black/[0.04] hover:text-sidebar-foreground dark:hover:bg-white/[0.05]",
-    "focus-visible:ring-2 active:bg-black/[0.06] dark:active:bg-white/[0.07]",
+    "text-sidebar-foreground/85 hover:bg-black/[0.04] hover:text-sidebar-foreground dark:hover:bg-white/[0.055]",
+    "active:bg-black/[0.06] dark:active:bg-white/[0.08]",
     "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
-    // Tactile extruded satin active keycap (borderless — zero double-outline)
-    "data-[active=true]:bg-gradient-to-b data-[active=true]:from-[#FFFFFF] data-[active=true]:to-[#F1F2F6] data-[active=true]:font-medium data-[active=true]:text-[#1A1C20]",
-    "data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(17,20,28,0.065),0_1px_2px_rgba(17,20,28,0.07)]",
-    "dark:data-[active=true]:from-[#2E333A] dark:data-[active=true]:to-[#24282E] dark:data-[active=true]:text-[#F4F6F8]",
-    "dark:data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1.5px_4px_rgba(0,0,0,0.45)]",
+    // Tactile sculpted active hardware plate
+    "data-[active=true]:skeu-surface data-[active=true]:font-medium data-[active=true]:text-foreground",
     "data-[state=open]:hover:bg-black/[0.045] data-[state=open]:hover:text-sidebar-foreground dark:data-[state=open]:hover:bg-white/[0.055]",
     "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   ].join(" "),
@@ -493,7 +493,7 @@ const sidebarMenuButtonVariants = cva(
       variant: {
         default: "",
         outline:
-          "skeu-surface hover:from-[#FFFFFF] hover:to-[#F3F5F8] dark:hover:from-[#353B42] dark:hover:to-[#282D34]",
+          "skeu-surface hover:skeu-surface-hover active:skeu-surface-active",
       },
       size: {
         default: "h-8 text-[0.8125rem]",
@@ -599,7 +599,7 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none",
+        "skeu-well pointer-events-none absolute right-1.5 flex h-5 min-w-5 items-center justify-center rounded-[5px] px-1 font-mono text-[10.5px] font-medium text-muted-foreground tabular-nums select-none",
         "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
         "peer-data-[size=sm]/menu-button:top-1",
         "peer-data-[size=default]/menu-button:top-1.5",
@@ -699,8 +699,8 @@ function SidebarMenuSubButton({
       data-size={size}
       data-active={isActive}
       className={cn(
-        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-[7px] border-0 px-2 text-sidebar-foreground/80 ring-sidebar-ring outline-hidden transition-colors duration-150 hover:bg-black/[0.04] hover:text-sidebar-foreground focus-visible:ring-2 active:bg-black/[0.06] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 dark:hover:bg-white/[0.05] dark:active:bg-white/[0.07] [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
-        "data-[active=true]:bg-gradient-to-b data-[active=true]:from-[#FFFFFF] data-[active=true]:to-[#F1F2F6] data-[active=true]:font-medium data-[active=true]:text-[#1A1C20] data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(17,20,28,0.065),0_1px_2px_rgba(17,20,28,0.06)] dark:data-[active=true]:from-[#2E333A] dark:data-[active=true]:to-[#24282E] dark:data-[active=true]:text-[#F4F6F8] dark:data-[active=true]:shadow-[inset_0_1px_0_rgba(255,255,255,0.13),inset_0_0_0_1px_rgba(255,255,255,0.07),0_1.5px_4px_rgba(0,0,0,0.42)]",
+        "skeu-focus-halo flex h-7 min-w-0 -translate-x-px items-center gap-2 rounded-[7px] border-0 px-2 text-sidebar-foreground/85 outline-hidden transition-[background-color,box-shadow,color] duration-150 hover:bg-black/[0.04] hover:text-sidebar-foreground active:bg-black/[0.06] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 dark:hover:bg-white/[0.055] dark:active:bg-white/[0.08] [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+        "data-[active=true]:skeu-surface data-[active=true]:font-medium data-[active=true]:text-foreground",
         size === "sm" && "text-xs",
         size === "md" && "text-[0.8125rem]",
         "group-data-[collapsible=icon]:hidden",

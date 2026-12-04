@@ -20,19 +20,44 @@ export function GitHubLink() {
 }
 
 export async function StarsCount() {
-  const data = await fetch("https://api.github.com/repos/shadcn-ui/ui", {
-    next: { revalidate: 86400 },
-  })
-  const json = await data.json()
+  const repoPath = siteConfig.links.github
+    .replace(/^https?:\/\/github\.com\//, "")
+    .replace(/\/+$/, "")
 
-  const formattedCount =
-    json.stargazers_count >= 1000
-      ? `${Math.round(json.stargazers_count / 1000)}k`
-      : json.stargazers_count?.toLocaleString()
+  try {
+    const headers: HeadersInit = {
+      Accept: "application/vnd.github+json",
+    }
+    if (process.env.GITHUB_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+    }
 
-  return (
-    <span className="w-fit text-xs text-muted-foreground tabular-nums">
-      {formattedCount}
-    </span>
-  )
+    const data = await fetch(`https://api.github.com/repos/${repoPath}`, {
+      headers,
+      next: { revalidate: 300 },
+    })
+
+    if (!data.ok) {
+      return null
+    }
+
+    const json = await data.json()
+    const count = json?.stargazers_count
+    if (typeof count !== "number") {
+      return null
+    }
+
+    const formattedCount =
+      count >= 1000
+        ? `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k`
+        : count.toLocaleString()
+
+    return (
+      <span className="w-fit text-xs text-muted-foreground tabular-nums">
+        {formattedCount}
+      </span>
+    )
+  } catch {
+    return null
+  }
 }

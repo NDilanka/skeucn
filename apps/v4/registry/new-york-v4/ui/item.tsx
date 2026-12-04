@@ -31,17 +31,20 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex flex-wrap items-center rounded-xl text-sm transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/35 [a]:transition-colors [a]:hover:bg-black/[0.03] dark:[a]:hover:bg-white/[0.04]",
+  "group/item skeu-focus-halo flex flex-wrap items-center rounded-xl text-sm transition-[transform,box-shadow,border-color,background-color] duration-150 outline-none [a&]:cursor-pointer [a&]:hover:-translate-y-[0.5px]",
   {
     variants: {
       variant: {
-        default: "border border-transparent bg-transparent",
-        outline: "skeu-chassis",
-        muted: "skeu-well",
+        default:
+          "border border-transparent bg-transparent [a&]:hover:bg-black/[0.03] dark:[a&]:hover:bg-white/[0.04]",
+        outline: "skeu-chassis [a&]:hover:skeu-surface-hover",
+        muted:
+          "skeu-well [a&]:hover:brightness-[0.985] dark:[a&]:hover:brightness-110",
       },
       size: {
         default: "gap-4 p-4",
         sm: "gap-2.5 px-4 py-3",
+        xs: "gap-2 px-2.5 py-1.5",
       },
     },
     defaultVariants: {
@@ -77,9 +80,9 @@ const itemMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "skeu-surface size-8 rounded-lg border-0 text-foreground [&_svg:not([class*='size-'])]:size-4",
+        icon: "skeu-surface size-9 rounded-[9px] text-foreground [&_svg:not([class*='size-'])]:size-4",
         image:
-          "relative size-10 overflow-hidden rounded-lg shadow-[0_1px_2px_rgba(17,20,28,0.10)] after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:shadow-[inset_0_0_0_1px_rgba(17,20,28,0.08)] dark:after:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.10)] [&_img]:size-full [&_img]:object-cover",
+          "skeu-bezel relative size-10 rounded-[9px] bg-gradient-to-b from-white to-[#D5D9E1] p-[1.5px] group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 dark:from-[#3C424D] dark:to-[#1C2026] [&_img]:size-full [&_img]:rounded-[7.5px] [&_img]:object-cover",
       },
     },
     defaultVariants: {

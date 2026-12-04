@@ -8,25 +8,28 @@ import { Separator } from "@/registry/new-york-v4/ui/separator"
 const buttonGroupVariants = cva(
   [
     "inline-flex w-fit items-stretch has-[>[data-slot=button-group]]:gap-2",
+    "[&>*]:hover:relative [&>*]:hover:z-[1]",
+    "[&>*]:active:relative [&>*]:active:z-10",
     "[&>*]:focus-visible:relative [&>*]:focus-visible:z-10",
     "has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-[8px]",
     "[&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+    "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
   ].join(" "),
   {
     variants: {
       orientation: {
         horizontal: [
-          "[&>*:not(:first-child)]:rounded-l-none [&>*:not(:first-child)]:border-l-0",
+          "[&>*:not(:first-child)]:rounded-l-none",
           "[&>*:not(:last-child)]:rounded-r-none",
           "[&>[data-slot=button]:not(:first-child)]:-ml-px",
-          "[&>[data-slot=button]:not(:last-child)]:after:pointer-events-none [&>[data-slot=button]:not(:last-child)]:after:absolute [&>[data-slot=button]:not(:last-child)]:after:inset-y-1.5 [&>[data-slot=button]:not(:last-child)]:after:right-0 [&>[data-slot=button]:not(:last-child)]:after:w-px [&>[data-slot=button]:not(:last-child)]:after:bg-black/[0.08] dark:[&>[data-slot=button]:not(:last-child)]:after:bg-white/[0.08]",
+          "[&>[data-slot=input]:not(:first-child)]:border-l-0",
         ].join(" "),
         vertical: [
           "flex-col",
-          "[&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0",
+          "[&>*:not(:first-child)]:rounded-t-none",
           "[&>*:not(:last-child)]:rounded-b-none",
           "[&>[data-slot=button]:not(:first-child)]:-mt-px",
-          "[&>[data-slot=button]:not(:last-child)]:after:pointer-events-none [&>[data-slot=button]:not(:last-child)]:after:absolute [&>[data-slot=button]:not(:last-child)]:after:inset-x-1.5 [&>[data-slot=button]:not(:last-child)]:after:bottom-0 [&>[data-slot=button]:not(:last-child)]:after:h-px [&>[data-slot=button]:not(:last-child)]:after:bg-black/[0.08] dark:[&>[data-slot=button]:not(:last-child)]:after:bg-white/[0.08]",
+          "[&>[data-slot=input]:not(:first-child)]:border-t-0",
         ].join(" "),
       },
     },
@@ -63,8 +66,9 @@ function ButtonGroupText({
 
   return (
     <Comp
+      data-slot="button-group-text"
       className={cn(
-        "flex items-center gap-2 rounded-[8px] border border-black/[0.08] bg-gradient-to-b from-[#ECEEF1] to-[#E5E7EC] px-3.5 text-[0.8125rem] font-medium text-foreground/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(17,20,28,0.04)] dark:border-white/[0.08] dark:from-[#22262B] dark:to-[#1C1F24] dark:text-foreground/80 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_1px_2px_rgba(0,0,0,0.35)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "skeu-well flex items-center gap-2 rounded-[8px] px-3 text-[0.8125rem] font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -82,7 +86,7 @@ function ButtonGroupSeparator({
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        "relative m-0! self-stretch bg-black/[0.09] data-[orientation=vertical]:h-auto dark:bg-white/[0.09]",
+        "relative m-0! self-stretch data-[orientation=horizontal]:skeu-seam-h data-[orientation=vertical]:skeu-seam-v data-[orientation=vertical]:h-auto",
         className
       )}
       {...props}

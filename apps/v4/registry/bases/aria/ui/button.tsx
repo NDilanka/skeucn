@@ -10,12 +10,23 @@ import {
   type LinkProps as LinkPrimitiveProps,
 } from "react-aria-components"
 
+export type ButtonLedState =
+  | "emerald"
+  | "orange"
+  | "amber"
+  | "red"
+  | "warm"
+  | "off"
+
+export type TactileLedState = ButtonLedState
+
 const buttonVariants = cva(
-  "cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "cn-button-variant-default",
+        accent: "cn-button-variant-accent",
         outline: "cn-button-variant-outline",
         secondary: "cn-button-variant-secondary",
         ghost: "cn-button-variant-ghost",
@@ -44,20 +55,49 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  led,
+  children,
   ...props
 }: Omit<ButtonPrimitiveProps, "className"> &
   React.RefAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants> & {
     className?: string
+    led?: ButtonLedState
   }) {
+  const ledIndicator = led ? (
+    <span
+      aria-hidden="true"
+      data-slot="button-led"
+      data-led={led}
+      className="skeu-led"
+    />
+  ) : null
+
   return (
     <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
       data-size={size}
+      data-led={led}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {typeof children === "function"
+        ? (renderProps) => (
+            <>
+              {ledIndicator}
+              {children(renderProps)}
+            </>
+          )
+        : led
+          ? (
+              <>
+                {ledIndicator}
+                {children}
+              </>
+            )
+          : children}
+    </ButtonPrimitive>
   )
 }
 
@@ -65,19 +105,48 @@ function LinkButton({
   className,
   variant = "default",
   size = "default",
+  led,
+  children,
   ...props
 }: Omit<LinkPrimitiveProps, "className"> &
   VariantProps<typeof buttonVariants> & {
     className?: string
+    led?: ButtonLedState
   }) {
+  const ledIndicator = led ? (
+    <span
+      aria-hidden="true"
+      data-slot="button-led"
+      data-led={led}
+      className="skeu-led"
+    />
+  ) : null
+
   return (
     <LinkPrimitive
       data-slot="button"
       data-variant={variant}
       data-size={size}
+      data-led={led}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {typeof children === "function"
+        ? (renderProps) => (
+            <>
+              {ledIndicator}
+              {children(renderProps)}
+            </>
+          )
+        : led
+          ? (
+              <>
+                {ledIndicator}
+                {children}
+              </>
+            )
+          : children}
+    </LinkPrimitive>
   )
 }
 

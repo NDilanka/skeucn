@@ -32,7 +32,7 @@ import {
 import { IconPlaceholder } from "@/app/(create)/components/icon-placeholder"
 
 const cellVariants = cva(
-  "group/day relative mt-2 aspect-square h-full w-full cursor-default rounded-(--cell-radius) p-0 text-center select-none [&:is(:last-child>[data-selected=true])>div]:rounded-r-(--cell-radius)",
+  "group/day relative mt-1.5 aspect-square h-full w-full cursor-default rounded-(--cell-radius) p-0 text-center select-none [&:is(:last-child>[data-selected=true])>div]:rounded-r-(--cell-radius)",
   {
     variants: {
       showWeekNumber: {
@@ -41,22 +41,22 @@ const cellVariants = cva(
         true: "[&:is(:nth-child(2)>[data-selected=true])>div]:rounded-l-(--cell-radius)",
       },
       isToday: {
-        true: "rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none",
+        true: "cn-calendar-today rounded-(--cell-radius) text-foreground data-[selected=true]:rounded-none",
       },
       isSelectionStart: {
-        true: "relative isolate z-0 rounded-l-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-muted",
+        true: "cn-calendar-range-start relative isolate z-0 rounded-l-(--cell-radius)",
       },
       isSelectionEnd: {
-        true: "relative isolate z-0 rounded-r-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:left-0 after:w-4 after:bg-muted",
+        true: "cn-calendar-range-end relative isolate z-0 rounded-r-(--cell-radius)",
       },
       isUnavailable: {
-        true: "text-muted-foreground opacity-50 [&>div]:line-through",
+        true: "text-muted-foreground opacity-45 [&>div]:line-through",
       },
       isDisabled: {
-        true: "text-muted-foreground opacity-50",
+        true: "text-muted-foreground opacity-45",
       },
       isOutsideMonth: {
-        true: "text-muted-foreground aria-selected:text-muted-foreground",
+        true: "text-muted-foreground/70 aria-selected:text-muted-foreground",
       },
     },
   }
@@ -84,10 +84,7 @@ function Calendar<
       {...props}
       data-slot="calendar"
       visibleDuration={{ months: props.numberOfMonths || 1 }}
-      className={cn(
-        "cn-calendar group/calendar w-fit bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        props.className
-      )}
+      className={cn("cn-calendar group/calendar w-fit", props.className)}
     >
       <CalendarInner {...props} />
     </AriaCalendar>
@@ -113,10 +110,7 @@ function RangeCalendar<T extends DateValue>(
       {...props}
       data-slot="calendar"
       visibleDuration={{ months: props.numberOfMonths || 1 }}
-      className={cn(
-        "cn-calendar group/calendar w-fit bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        props.className
-      )}
+      className={cn("cn-calendar group/calendar w-fit", props.className)}
     >
       <CalendarInner {...props} isRange />
     </AriaRangeCalendar>
@@ -125,7 +119,7 @@ function RangeCalendar<T extends DateValue>(
 
 function CalendarInner({
   captionLayout = "label",
-  buttonVariant = "ghost",
+  buttonVariant = "secondary",
   numberOfMonths = 1,
   showWeekNumber = false,
   headerFormat,
@@ -148,7 +142,7 @@ function CalendarInner({
         <Button
           variant={buttonVariant}
           slot="previous"
-          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
+          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-45"
         >
           <IconPlaceholder
             lucide="ChevronLeftIcon"
@@ -162,7 +156,7 @@ function CalendarInner({
         <Button
           variant={buttonVariant}
           slot="next"
-          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
+          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-45"
         >
           <IconPlaceholder
             lucide="ChevronRightIcon"
@@ -175,7 +169,7 @@ function CalendarInner({
         </Button>
       </header>
       {Array.from({ length: numberOfMonths }, (_, i) => (
-        <div key={i} className="flex w-full flex-col gap-4">
+        <div key={i} className="flex w-full flex-col gap-3.5">
           <div className="flex h-(--cell-size) w-full items-center justify-center gap-1 px-(--cell-size)">
             {captionLayout === "dropdown" ? (
               <>
@@ -194,9 +188,9 @@ function CalendarInner({
             className="w-full border-collapse"
             offset={{ months: i }}
           >
-            <AriaCalendarGridHeader>
+            <AriaCalendarGridHeader className="cn-calendar-weekdays">
               {(day) => (
-                <CalendarHeaderCell className="rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none">
+                <CalendarHeaderCell className="cn-calendar-weekday rounded-(--cell-radius) text-muted-foreground select-none">
                   {day}
                 </CalendarHeaderCell>
               )}
@@ -211,6 +205,7 @@ function CalendarInner({
                 >
                   {(renderProps) => (
                     <div
+                      data-today={renderProps.isToday || undefined}
                       data-selected-single={renderProps.isSelected && !isRange}
                       data-range-start={renderProps.isSelectionStart && isRange}
                       data-range-end={renderProps.isSelectionEnd && isRange}
@@ -222,12 +217,19 @@ function CalendarInner({
                       }
                       className={cn(
                         buttonVariants({ variant: "ghost", size: "icon" }),
-                        "cn-calendar-day-button relative isolate z-10 flex aspect-square h-full w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70"
+                        "cn-calendar-day-button relative isolate z-10 flex aspect-square h-full w-full min-w-(--cell-size) flex-col items-center justify-center gap-0.5 leading-none group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 [&>span:not([data-slot=calendar-today-pip])]:text-xs [&>span:not([data-slot=calendar-today-pip])]:opacity-70"
                       )}
                     >
                       {renderCell
                         ? renderCell(renderProps)
                         : renderProps.defaultChildren}
+                      {renderProps.isToday && (
+                        <span
+                          aria-hidden="true"
+                          data-slot="calendar-today-pip"
+                          className="cn-calendar-today-pip pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full"
+                        />
+                      )}
                     </div>
                   )}
                 </CalendarCell>

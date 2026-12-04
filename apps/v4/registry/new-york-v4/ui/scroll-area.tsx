@@ -17,7 +17,7 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring/35"
+        className="skeu-focus-halo size-full rounded-[inherit] transition-[box-shadow] outline-none"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -37,11 +37,9 @@ function ScrollBar({
       data-slot="scroll-area-scrollbar"
       orientation={orientation}
       className={cn(
-        "flex touch-none p-0.5 transition-colors select-none",
-        orientation === "vertical" &&
-          "h-full w-2.5 border-l border-l-transparent",
-        orientation === "horizontal" &&
-          "h-2.5 flex-col border-t border-t-transparent",
+        "flex touch-none rounded-full bg-black/[0.045] p-[2px] shadow-[inset_0_0_2.5px_rgba(17,22,32,0.14)] transition-[opacity,box-shadow] select-none dark:bg-black/40 dark:shadow-[inset_0_0_3px_rgba(0,0,0,0.85)]",
+        orientation === "vertical" && "h-full w-2.5",
+        orientation === "horizontal" && "h-2.5 flex-col",
         className
       )}
       {...props}
@@ -49,9 +47,9 @@ function ScrollBar({
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
         className={cn(
-          "relative flex-1 rounded-full transition-colors duration-150",
-          "bg-black/[0.16] shadow-[inset_0_0.5px_0_rgba(255,255,255,0.45)] hover:bg-black/[0.26]",
-          "dark:bg-white/[0.16] dark:shadow-[inset_0_0.5px_0_rgba(255,255,255,0.12)] dark:hover:bg-white/[0.26]"
+          "relative flex-1 rounded-full transition-[box-shadow,opacity] duration-150",
+          "bg-gradient-to-b from-[#FFFFFF] via-[#EAECEF] to-[#D2D6DF] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_0_0_0.5px_rgba(17,22,32,0.16),0_1px_2px_rgba(17,22,32,0.20)] hover:from-[#FFFFFF] hover:to-[#DDE0E8]",
+          "dark:from-[#4C5361] dark:via-[#3C424E] dark:to-[#2E333D] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.20),inset_0_0_0_0.5px_rgba(255,255,255,0.08),0_1px_3px_rgba(0,0,0,0.68)] dark:hover:from-[#575F6F] dark:hover:to-[#373D49]"
         )}
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>

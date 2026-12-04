@@ -5,9 +5,16 @@ import { cn } from "cn"
 import { Collapsible as CollapsiblePrimitive } from "radix-ui"
 
 function Collapsible({
+  className,
   ...props
 }: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
+  return (
+    <CollapsiblePrimitive.Root
+      data-slot="collapsible"
+      className={cn("group/collapsible", className)}
+      {...props}
+    />
+  )
 }
 
 function CollapsibleTrigger({
@@ -18,7 +25,7 @@ function CollapsibleTrigger({
     <CollapsiblePrimitive.CollapsibleTrigger
       data-slot="collapsible-trigger"
       className={cn(
-        "outline-none focus-visible:ring-2 focus-visible:ring-ring/35 [&[data-state=open]>svg]:rotate-180",
+        "skeu-focus-halo cursor-pointer rounded-[8px] transition-[box-shadow,opacity,transform] duration-150 outline-none [&[data-state=open]>svg]:rotate-180",
         className
       )}
       {...props}
@@ -28,12 +35,20 @@ function CollapsibleTrigger({
 
 function CollapsibleContent({
   className,
+  variant = "default",
   ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {
+}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent> & {
+  variant?: "default" | "cavity"
+}) {
   return (
     <CollapsiblePrimitive.CollapsibleContent
       data-slot="collapsible-content"
-      className={cn("overflow-hidden", className)}
+      data-variant={variant}
+      className={cn(
+        "overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
+        variant === "cavity" && "skeu-well mt-2 rounded-[10px] p-3",
+        className
+      )}
       {...props}
     />
   )

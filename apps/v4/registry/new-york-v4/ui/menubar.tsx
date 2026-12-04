@@ -13,11 +13,7 @@ function Menubar({
     <MenubarPrimitive.Root
       data-slot="menubar"
       className={cn(
-        "flex h-9 items-center gap-1 rounded-[10px] border p-1",
-        "border-black/[0.07] bg-gradient-to-b from-[#FCFCFD] to-[#F2F3F6]",
-        "shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_1px_2px_rgba(17,20,28,0.05),0_4px_10px_-4px_rgba(17,20,28,0.06)]",
-        "dark:border-white/[0.08] dark:from-[#262B30] dark:to-[#1E2226]",
-        "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.11),0_2px_6px_rgba(0,0,0,0.42)]",
+        "skeu-well flex h-9 items-center gap-0.5 rounded-[10px] p-[3px]",
         className
       )}
       {...props}
@@ -59,9 +55,9 @@ function MenubarTrigger({
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex cursor-default items-center rounded-[7px] px-2.5 py-1 text-[0.8125rem] font-medium text-foreground/80 transition-colors duration-100 outline-hidden select-none",
-        "hover:text-foreground focus:bg-black/[0.055] focus:text-foreground data-[state=open]:bg-black/[0.065] data-[state=open]:text-foreground",
-        "dark:focus:bg-[#45C19F]/[0.12] dark:focus:text-[#F2F5F7] dark:data-[state=open]:bg-white/[0.08] dark:data-[state=open]:text-[#F2F5F7]",
+        "flex cursor-default items-center rounded-[7px] px-2.5 py-1 text-[0.8125rem] font-medium text-muted-foreground transition-[box-shadow,opacity,color] duration-120 outline-hidden select-none",
+        "hover:text-foreground focus:bg-black/[0.045] focus:text-foreground dark:focus:bg-white/[0.06]",
+        "data-[state=open]:skeu-surface data-[state=open]:text-foreground dark:data-[state=open]:text-[#F4F6F8]",
         className
       )}
       {...props}
@@ -84,11 +80,7 @@ function MenubarContent({
         alignOffset={alignOffset}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[12rem] origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-[12px] border p-1.5 text-popover-foreground outline-hidden",
-          "border-black/[0.075] bg-gradient-to-b from-[#FFFFFF] via-[#F9FAFC] to-[#F3F4F7]",
-          "shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_2px_6px_rgba(17,20,28,0.06),0_12px_28px_-6px_rgba(17,20,28,0.12)]",
-          "dark:border-white/[0.085] dark:from-[#262B31] dark:via-[#21252A] dark:to-[#1C2024]",
-          "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_12px_rgba(0,0,0,0.48),0_16px_36px_-8px_rgba(0,0,0,0.62)]",
+          "skeu-glass z-50 min-w-[12rem] origin-(--radix-menubar-content-transform-origin) rounded-xl p-1.5 text-popover-foreground duration-150 ease-[var(--skeu-ease-tray)] outline-hidden",
           "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
           className
         )}
@@ -113,10 +105,11 @@ function MenubarItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-[7px] px-2.5 py-1.5 text-[0.8125rem] transition-colors duration-100 outline-hidden select-none",
-        "focus:bg-black/[0.055] focus:text-foreground dark:focus:bg-[#45C19F]/[0.12] dark:focus:text-[#F2F5F7]",
+        "relative flex cursor-default items-center gap-2 rounded-[7px] px-2.5 py-1.5 text-[0.8125rem] transition-[box-shadow,opacity,color] duration-100 outline-hidden select-none",
+        "focus:bg-black/[0.06] focus:text-foreground focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(17,22,32,0.065)]",
+        "dark:focus:bg-white/[0.085] dark:focus:text-[#F2F5F8] dark:focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.07)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45 data-[inset]:pl-8",
-        "data-[variant=destructive]:text-[#C93535] data-[variant=destructive]:focus:bg-[#C93535]/10 data-[variant=destructive]:focus:text-[#B82727] dark:data-[variant=destructive]:text-[#F07878] dark:data-[variant=destructive]:focus:bg-[#D44040]/18 dark:data-[variant=destructive]:focus:text-[#F69898]",
+        "data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/12 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),inset_0_0_0_1px_rgba(196,48,48,0.18)] dark:data-[variant=destructive]:focus:bg-destructive/18 dark:data-[variant=destructive]:focus:shadow-[inset_0_1px_0_rgba(255,180,180,0.14),inset_0_0_0_1px_rgba(224,79,79,0.28)]",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-[variant=destructive]:*:[svg]:text-current!",
         className
       )}
@@ -135,8 +128,9 @@ function MenubarCheckboxItem({
     <MenubarPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-[7px] py-1.5 pr-2.5 pl-8 text-[0.8125rem] transition-colors duration-100 outline-hidden select-none",
-        "focus:bg-black/[0.055] focus:text-foreground dark:focus:bg-[#45C19F]/[0.12] dark:focus:text-[#F2F5F7]",
+        "relative flex cursor-default items-center gap-2 rounded-[7px] py-1.5 pr-2.5 pl-8 text-[0.8125rem] transition-[box-shadow,opacity,color] duration-100 outline-hidden select-none",
+        "focus:bg-black/[0.06] focus:text-foreground focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(17,22,32,0.065)]",
+        "dark:focus:bg-white/[0.085] dark:focus:text-[#F2F5F8] dark:focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.07)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -145,7 +139,7 @@ function MenubarCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2.5 flex size-3.5 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CheckIcon className="size-3.5 stroke-[2.25] text-foreground dark:text-[#45C19F]" />
+          <CheckIcon className="size-3.5 stroke-[2.25] text-foreground dark:text-[var(--skeu-emerald)]" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -162,8 +156,9 @@ function MenubarRadioItem({
     <MenubarPrimitive.RadioItem
       data-slot="menubar-radio-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-[7px] py-1.5 pr-2.5 pl-8 text-[0.8125rem] transition-colors duration-100 outline-hidden select-none",
-        "focus:bg-black/[0.055] focus:text-foreground dark:focus:bg-[#45C19F]/[0.12] dark:focus:text-[#F2F5F7]",
+        "relative flex cursor-default items-center gap-2 rounded-[7px] py-1.5 pr-2.5 pl-8 text-[0.8125rem] transition-[box-shadow,opacity,color] duration-100 outline-hidden select-none",
+        "focus:bg-black/[0.06] focus:text-foreground focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(17,22,32,0.065)]",
+        "dark:focus:bg-white/[0.085] dark:focus:text-[#F2F5F8] dark:focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.07)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -171,7 +166,7 @@ function MenubarRadioItem({
     >
       <span className="pointer-events-none absolute left-2.5 flex size-3.5 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
-          <CircleIcon className="size-2 fill-foreground text-foreground dark:fill-[#45C19F] dark:text-[#45C19F]" />
+          <CircleIcon className="size-2 fill-current text-foreground dark:text-[var(--skeu-emerald)]" />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -191,7 +186,7 @@ function MenubarLabel({
       data-slot="menubar-label"
       data-inset={inset}
       className={cn(
-        "px-2.5 py-1.5 text-[11px] font-medium tracking-[0.02em] text-muted-foreground data-[inset]:pl-8",
+        "px-2.5 py-1.5 text-[10.5px] font-semibold tracking-[0.06em] uppercase text-muted-foreground data-[inset]:pl-8",
         className
       )}
       {...props}
@@ -206,10 +201,7 @@ function MenubarSeparator({
   return (
     <MenubarPrimitive.Separator
       data-slot="menubar-separator"
-      className={cn(
-        "-mx-1.5 my-1.5 h-px bg-black/[0.065] dark:bg-white/[0.075]",
-        className
-      )}
+      className={cn("skeu-seam-h -mx-1.5 my-1.5 w-auto", className)}
       {...props}
     />
   )
@@ -223,7 +215,7 @@ function MenubarShortcut({
     <span
       data-slot="menubar-shortcut"
       className={cn(
-        "ml-auto font-mono text-[11px] tracking-[0.06em] text-muted-foreground/80",
+        "ml-auto font-mono text-[10.5px] font-medium tracking-[0.06em] text-muted-foreground",
         className
       )}
       {...props}
@@ -250,9 +242,9 @@ function MenubarSubTrigger({
       data-slot="menubar-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-default items-center gap-2 rounded-[7px] px-2.5 py-1.5 text-[0.8125rem] transition-colors duration-100 outline-none select-none",
-        "focus:bg-black/[0.055] focus:text-foreground data-[state=open]:bg-black/[0.055] data-[state=open]:text-foreground",
-        "dark:focus:bg-[#45C19F]/[0.12] dark:focus:text-[#F2F5F7] dark:data-[state=open]:bg-[#45C19F]/[0.12] dark:data-[state=open]:text-[#F2F5F7]",
+        "flex cursor-default items-center gap-2 rounded-[7px] px-2.5 py-1.5 text-[0.8125rem] transition-[box-shadow,opacity,color] duration-100 outline-none select-none",
+        "focus:bg-black/[0.06] focus:text-foreground focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(17,22,32,0.065)] data-[state=open]:bg-black/[0.06] data-[state=open]:text-foreground data-[state=open]:shadow-[inset_0_1px_0_rgba(255,255,255,0.82),inset_0_0_0_1px_rgba(17,22,32,0.065)]",
+        "dark:focus:bg-white/[0.085] dark:focus:text-[#F2F5F8] dark:focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.07)] dark:data-[state=open]:bg-white/[0.085] dark:data-[state=open]:text-[#F2F5F8] dark:data-[state=open]:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_0_1px_rgba(255,255,255,0.07)]",
         "data-[inset]:pl-8",
         className
       )}
@@ -272,11 +264,7 @@ function MenubarSubContent({
     <MenubarPrimitive.SubContent
       data-slot="menubar-sub-content"
       className={cn(
-        "z-50 min-w-[8.5rem] origin-(--radix-menubar-content-transform-origin) overflow-hidden rounded-[12px] border p-1.5 text-popover-foreground outline-hidden",
-        "border-black/[0.075] bg-gradient-to-b from-[#FFFFFF] via-[#F9FAFC] to-[#F3F4F7]",
-        "shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_2px_6px_rgba(17,20,28,0.06),0_12px_28px_-6px_rgba(17,20,28,0.12)]",
-        "dark:border-white/[0.085] dark:from-[#262B31] dark:via-[#21252A] dark:to-[#1C2024]",
-        "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_12px_rgba(0,0,0,0.48),0_16px_36px_-8px_rgba(0,0,0,0.62)]",
+        "skeu-glass z-50 min-w-[8.5rem] origin-(--radix-menubar-content-transform-origin) rounded-xl p-1.5 text-popover-foreground duration-150 ease-[var(--skeu-ease-tray)] outline-hidden",
         "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
         className
       )}

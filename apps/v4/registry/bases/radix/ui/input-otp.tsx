@@ -70,11 +70,14 @@ function InputOTPSlot({
   )
 }
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
+function InputOTPSeparator({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
-      className="cn-input-otp-separator flex items-center"
+      className={cn("cn-input-otp-separator flex items-center", className)}
       role="separator"
       {...props}
     >

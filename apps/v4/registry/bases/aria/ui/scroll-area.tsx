@@ -13,7 +13,7 @@ function ScrollArea({
     <div
       data-slot="scroll-area"
       className={cn(
-        "cn-scroll-area relative [scrollbar-width:thin] [scrollbar-color:var(--color-border)_transparent] overflow-auto outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1",
+        "cn-scroll-area cn-scroll-area-aria relative overflow-auto outline-none",
         className
       )}
       {...props}

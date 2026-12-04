@@ -24,10 +24,7 @@ function Command({
   return (
     <CommandPrimitive
       data-slot="command"
-      className={cn(
-        "cn-command flex size-full flex-col overflow-hidden",
-        className
-      )}
+      className={cn("cn-command flex size-full flex-col", className)}
       {...props}
     />
   )
@@ -55,7 +52,7 @@ function CommandDialog({
       </DialogHeader>
       <DialogContent
         className={cn(
-          "cn-command-dialog top-1/3 translate-y-0 overflow-hidden p-0",
+          "cn-command-dialog top-1/3 translate-y-0 p-0",
           className
         )}
         showCloseButton={showCloseButton}

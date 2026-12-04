@@ -121,6 +121,21 @@ export const DEFAULT_PRESETS = {
     radius: "default",
     rtl: false,
   },
+  skeu: {
+    title: "Skeu",
+    description: "Lucide / Inter",
+    style: "skeu",
+    baseColor: "neutral",
+    theme: "neutral",
+    chartColor: "neutral",
+    iconLibrary: "lucide",
+    font: "inter",
+    fontHeading: "inherit",
+    menuAccent: "subtle",
+    menuColor: "default",
+    radius: "default",
+    rtl: false,
+  },
 } satisfies Record<
   PresetConfig["style"],
   PresetConfig & {

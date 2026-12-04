@@ -185,6 +185,42 @@ export const STYLES = [
       </svg>
     ),
   },
+  {
+    name: "skeu",
+    title: "Skeu",
+    description: "Machined, tactile, and weighted.",
+    icon: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="128"
+        height="128"
+        viewBox="0 0 24 24"
+        fill="none"
+        role="img"
+        color="currentColor"
+      >
+        <rect
+          x="2.5"
+          y="2.5"
+          width="19"
+          height="19"
+          rx="4.5"
+          stroke="currentColor"
+          strokeWidth="2"
+        ></rect>
+        <rect
+          x="6.5"
+          y="6.5"
+          width="11"
+          height="11"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        ></rect>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+      </svg>
+    ),
+  },
 ] as const
 
 export type Style = (typeof STYLES)[number]

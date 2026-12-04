@@ -17,7 +17,7 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="cn-scroll-area-viewport size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+        className="cn-scroll-area-viewport size-full rounded-[inherit] transition-[box-shadow] outline-none"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -38,14 +38,14 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        "cn-scroll-area-scrollbar flex touch-none p-px transition-colors select-none",
+        "cn-scroll-area-scrollbar flex touch-none transition-[opacity,box-shadow] select-none",
         className
       )}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="cn-scroll-area-thumb relative flex-1 bg-border"
+        className="cn-scroll-area-thumb relative flex-1"
       />
     </ScrollAreaPrimitive.Scrollbar>
   )

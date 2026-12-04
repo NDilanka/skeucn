@@ -16,10 +16,8 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6",
-        "shadow-[0_1px_2.5px_rgba(17,20,28,0.10),0_3px_6px_-2px_rgba(17,20,28,0.06)]",
-        "dark:shadow-[0_2px_6px_rgba(0,0,0,0.48)]",
-        "after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_0_1px_rgba(17,20,28,0.08),inset_0_1px_0_rgba(255,255,255,0.55)] dark:after:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.10),inset_0_1px_0_rgba(255,255,255,0.14)]",
+        "group/avatar skeu-bezel relative flex size-8 shrink-0 rounded-full bg-gradient-to-b from-[#FFFFFF] via-[#E9ECF1] to-[#CFD4DE] p-[2px] select-none data-[size=lg]:size-10 data-[size=sm]:size-6 dark:from-[#3C424D] dark:via-[#2A2F37] dark:to-[#1A1E24]",
+        "after:pointer-events-none after:absolute after:inset-[2px] after:rounded-full after:bg-[radial-gradient(120%_100%_at_25%_15%,rgba(255,255,255,0.36)_0%,rgba(255,255,255,0.05)_38%,transparent_65%)] after:shadow-[inset_0_1px_2px_rgba(17,22,32,0.18)] dark:after:bg-[radial-gradient(120%_100%_at_25%_15%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.03)_38%,transparent_65%)] dark:after:shadow-[inset_0_1.5px_3px_rgba(0,0,0,0.65)]",
         className
       )}
       {...props}
@@ -34,7 +32,10 @@ function AvatarImage({
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
-      className={cn("aspect-square size-full object-cover", className)}
+      className={cn(
+        "aspect-square size-full rounded-full object-cover",
+        className
+      )}
       {...props}
     />
   )
@@ -48,9 +49,7 @@ function AvatarFallback({
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full text-xs font-medium tracking-[-0.01em] group-data-[size=sm]/avatar:text-[10px]",
-        "bg-gradient-to-b from-[#E5E7EB] to-[#EFF0F3] text-[#4C4F57]",
-        "dark:from-[#262B32] dark:to-[#1E2228] dark:text-[#C4C9D1]",
+        "skeu-brushed flex size-full items-center justify-center rounded-full text-xs font-medium tracking-[-0.01em] text-foreground/85 group-data-[size=sm]/avatar:text-[10px]",
         className
       )}
       {...props}
@@ -63,7 +62,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="avatar-badge"
       className={cn(
-        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background select-none",
+        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_0_2px_var(--skeu-panel),0_1px_2px_rgba(0,0,0,0.25)] select-none",
         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
@@ -78,10 +77,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="avatar-group"
-      className={cn(
-        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
-        className
-      )}
+      className={cn("group/avatar-group flex -space-x-2", className)}
       {...props}
     />
   )
@@ -95,8 +91,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-medium text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
-        "skeu-surface",
+        "skeu-surface relative flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-medium text-muted-foreground tabular-nums group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
         className
       )}
       {...props}

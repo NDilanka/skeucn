@@ -8,7 +8,7 @@ function Card({
   ...props
 }: React.ComponentProps<"div"> & {
   size?: "default" | "sm"
-  surface?: "chassis" | "well"
+  surface?: "chassis" | "panel" | "well"
 }) {
   return (
     <div
@@ -16,8 +16,9 @@ function Card({
       data-size={size}
       data-surface={surface}
       className={cn(
-        "group/card relative flex flex-col gap-(--card-spacing) overflow-hidden rounded-2xl py-(--card-spacing) text-sm text-card-foreground [--card-spacing:--spacing(6)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:rounded-xl data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+        "group/card relative flex flex-col gap-(--card-spacing) rounded-2xl py-(--card-spacing) text-sm text-card-foreground [--card-spacing:--spacing(6)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:rounded-xl data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-[calc(var(--radius-2xl)-1px)] *:[img:last-child]:rounded-b-[calc(var(--radius-2xl)-1px)] data-[size=sm]:*:[img:first-child]:rounded-t-[calc(var(--radius-xl)-1px)] data-[size=sm]:*:[img:last-child]:rounded-b-[calc(var(--radius-xl)-1px)]",
         surface === "chassis" && "skeu-chassis skeu-grain",
+        surface === "panel" && "skeu-chassis",
         surface === "well" && "skeu-well",
         className
       )}
@@ -31,7 +32,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "group/card-header @container/card-header relative z-[2] grid auto-rows-min items-start gap-1.5 rounded-t-2xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:border-black/[0.06] [.border-b]:pb-(--card-spacing) dark:[.border-b]:border-white/[0.07]",
+        "group/card-header @container/card-header relative z-[2] grid auto-rows-min items-start gap-1.5 rounded-t-2xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:skeu-seam-bottom [.border-b]:pb-(--card-spacing)",
         className
       )}
       {...props}
@@ -93,7 +94,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "relative z-[2] flex items-center rounded-b-2xl border-t border-black/[0.05] px-(--card-spacing) py-4 dark:border-white/[0.06]",
+        "skeu-seam-top relative z-[2] flex items-center rounded-b-2xl bg-black/[0.015] px-(--card-spacing) py-4 group-data-[size=sm]/card:rounded-b-xl dark:bg-black/[0.16]",
         className
       )}
       {...props}

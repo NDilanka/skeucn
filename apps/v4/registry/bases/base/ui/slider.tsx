@@ -4,6 +4,14 @@ import * as React from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
+export type SliderAccent = "graphite" | "orange" | "emerald"
+
+export interface SliderProps extends SliderPrimitive.Root.Props {
+  showTicks?: boolean
+  tickCount?: number
+  accent?: SliderAccent
+}
+
 function Slider({
   className,
   defaultValue,
@@ -13,11 +21,9 @@ function Slider({
   orientation = "horizontal",
   showTicks = false,
   tickCount = 9,
+  accent = "graphite",
   ...props
-}: SliderPrimitive.Root.Props & {
-  showTicks?: boolean
-  tickCount?: number
-}) {
+}: SliderProps) {
   const _values = React.useMemo(
     () =>
       Array.isArray(value)
@@ -47,6 +53,7 @@ function Slider({
         className
       )}
       data-slot="slider"
+      data-accent={accent}
       defaultValue={defaultValue}
       value={value}
       min={min}
@@ -78,10 +85,10 @@ function Slider({
                     className={cn(
                       "block h-px rounded-full",
                       isCenter
-                        ? "w-[6px] bg-foreground/[0.24] dark:bg-white/[0.24]"
+                        ? "w-[6px] bg-foreground/[0.28] dark:bg-white/[0.28]"
                         : isEnd
-                          ? "w-[5px] bg-foreground/[0.17] dark:bg-white/[0.17]"
-                          : "w-[4px] bg-foreground/[0.11] dark:bg-white/[0.11]"
+                          ? "w-[5px] bg-foreground/[0.20] dark:bg-white/[0.20]"
+                          : "w-[4px] bg-foreground/[0.12] dark:bg-white/[0.12]"
                     )}
                   />
                 )
@@ -100,10 +107,10 @@ function Slider({
                     className={cn(
                       "block h-px rounded-full",
                       isCenter
-                        ? "w-[6px] bg-foreground/[0.24] dark:bg-white/[0.24]"
+                        ? "w-[6px] bg-foreground/[0.28] dark:bg-white/[0.28]"
                         : isEnd
-                          ? "w-[5px] bg-foreground/[0.17] dark:bg-white/[0.17]"
-                          : "w-[4px] bg-foreground/[0.11] dark:bg-white/[0.11]"
+                          ? "w-[5px] bg-foreground/[0.20] dark:bg-white/[0.20]"
+                          : "w-[4px] bg-foreground/[0.12] dark:bg-white/[0.12]"
                     )}
                   />
                 )
@@ -119,6 +126,7 @@ function Slider({
           >
             <SliderPrimitive.Indicator
               data-slot="slider-range"
+              data-accent={accent}
               className="cn-slider-range select-none data-horizontal:h-full data-vertical:w-full"
             />
           </SliderPrimitive.Track>
@@ -127,15 +135,32 @@ function Slider({
               data-slot="slider-thumb"
               key={index}
               index={index}
-              className="cn-slider-thumb flex shrink-0 items-center justify-center select-none disabled:pointer-events-none disabled:opacity-50"
+              className={cn(
+                "cn-slider-thumb flex shrink-0 items-center justify-center gap-[2px] select-none disabled:pointer-events-none disabled:opacity-50",
+                isVertical && "flex-col"
+              )}
             >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none block rounded-full bg-black/[0.15] dark:bg-black/30",
+                  isVertical ? "h-px w-[11px]" : "h-[7px] w-px"
+                )}
+              />
               <span
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none block rounded-full bg-[#232428] dark:bg-[#17191C]",
                   isVertical
-                    ? "h-[1.5px] w-[12px] shadow-[0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_1px_0_rgba(255,255,255,0.65)]"
-                    : "h-[10px] w-[1.5px] shadow-[1px_0_0_rgba(255,255,255,0.75)] dark:shadow-[1px_0_0_rgba(255,255,255,0.65)]"
+                    ? "h-[1.5px] w-[14px] shadow-[0_1px_0_rgba(255,255,255,0.78)] dark:shadow-[0_1px_0_rgba(255,255,255,0.68)]"
+                    : "h-[11px] w-[1.5px] shadow-[1px_0_0_rgba(255,255,255,0.78)] dark:shadow-[1px_0_0_rgba(255,255,255,0.68)]"
+                )}
+              />
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none block rounded-full bg-black/[0.15] dark:bg-black/30",
+                  isVertical ? "h-px w-[11px]" : "h-[7px] w-px"
                 )}
               />
             </SliderPrimitive.Thumb>
@@ -157,10 +182,10 @@ function Slider({
                 className={cn(
                   "block w-px rounded-full",
                   isCenter
-                    ? "h-[6px] bg-foreground/[0.24] dark:bg-white/[0.24]"
+                    ? "h-[6px] bg-foreground/[0.28] dark:bg-white/[0.28]"
                     : isEnd
-                      ? "h-[5px] bg-foreground/[0.17] dark:bg-white/[0.17]"
-                      : "h-[4px] bg-foreground/[0.11] dark:bg-white/[0.11]"
+                      ? "h-[5px] bg-foreground/[0.20] dark:bg-white/[0.20]"
+                      : "h-[4px] bg-foreground/[0.12] dark:bg-white/[0.12]"
                 )}
               />
             )

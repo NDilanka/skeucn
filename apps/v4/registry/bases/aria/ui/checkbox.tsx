@@ -14,7 +14,7 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
     <CheckboxPrimitive
       data-slot="checkbox"
       className={cn(
-        "cn-checkbox cn-checkbox-aria peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+        "cn-checkbox cn-checkbox-aria group/checkbox peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         className
       )}
       {...props}
@@ -25,9 +25,17 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
           <>
             <span
               data-slot="checkbox-indicator"
-              className="cn-checkbox-indicator grid place-content-center text-current transition-none"
+              className={cn(
+                "cn-checkbox-indicator grid place-content-center text-current",
+                (isSelected || isIndeterminate) && "skeu-detent-pop"
+              )}
             >
-              {(isSelected || isIndeterminate) && (
+              {isIndeterminate ? (
+                <span
+                  aria-hidden="true"
+                  className="block h-[2px] w-2 rounded-full bg-current"
+                />
+              ) : isSelected ? (
                 <IconPlaceholder
                   lucide="CheckIcon"
                   tabler="IconCheck"
@@ -35,7 +43,7 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
                   phosphor="CheckIcon"
                   remixicon="RiCheckLine"
                 />
-              )}
+              ) : null}
             </span>
             {children}
           </>

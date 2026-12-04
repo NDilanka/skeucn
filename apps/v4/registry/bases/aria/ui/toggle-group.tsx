@@ -12,16 +12,20 @@ import {
 
 import { toggleVariants } from "@/registry/bases/aria/ui/toggle"
 
+export type ToggleAccent = "graphite" | "orange" | "emerald"
+
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number
     orientation?: "horizontal" | "vertical"
+    accent?: ToggleAccent
   }
 >({
   size: "default",
   variant: "default",
   spacing: 2,
   orientation: "horizontal",
+  accent: "graphite",
 })
 
 function ToggleGroup({
@@ -30,12 +34,14 @@ function ToggleGroup({
   size,
   spacing = 2,
   orientation = "horizontal",
+  accent = "graphite",
   children,
   ...props
 }: Omit<ToggleButtonGroupProps, "children"> &
   VariantProps<typeof toggleVariants> & {
     spacing?: number
     orientation?: "horizontal" | "vertical"
+    accent?: ToggleAccent
     children?: React.ReactNode
   }) {
   return (
@@ -44,6 +50,7 @@ function ToggleGroup({
       data-variant={variant}
       data-size={size}
       data-spacing={spacing}
+      data-accent={accent}
       orientation={orientation}
       style={
         { "--gap": `calc(var(--spacing) * ${spacing})` } as React.CSSProperties
@@ -55,7 +62,7 @@ function ToggleGroup({
       {...props}
     >
       <ToggleGroupContext.Provider
-        value={{ variant, size, spacing, orientation }}
+        value={{ variant, size, spacing, orientation, accent }}
       >
         {children}
       </ToggleGroupContext.Provider>
@@ -68,27 +75,67 @@ function ToggleGroupItem({
   children,
   variant = "default",
   size = "default",
+  accent: propAccent,
+  showLed = false,
   ...props
-}: ToggleButtonProps & VariantProps<typeof toggleVariants>) {
+}: ToggleButtonProps &
+  VariantProps<typeof toggleVariants> & {
+    accent?: ToggleAccent
+    showLed?: boolean
+  }) {
   const context = React.useContext(ToggleGroupContext)
+  const resolvedVariant = context.variant || variant
+  const resolvedSize = context.size || size
+  const resolvedAccent = propAccent ?? context.accent ?? "graphite"
+
+  const ledIndicator = showLed ? (
+    <span
+      aria-hidden="true"
+      data-slot="toggle-group-led"
+      className={cn(
+        "skeu-led size-[4.5px] shrink-0 rounded-full bg-[var(--skeu-led-off-bg)] shadow-[var(--skeu-led-off-shadow)]",
+        resolvedAccent === "graphite" &&
+          "group-data-selected/keycap:bg-foreground/80 group-data-selected/keycap:shadow-none",
+        resolvedAccent === "emerald" &&
+          "group-data-selected/keycap:skeu-led-emerald",
+        resolvedAccent === "orange" &&
+          "group-data-selected/keycap:skeu-led-orange"
+      )}
+    />
+  ) : null
 
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
-      data-variant={context.variant || variant}
-      data-size={context.size || size}
+      data-variant={resolvedVariant}
+      data-size={resolvedSize}
       data-spacing={context.spacing}
+      data-accent={resolvedAccent}
       className={cn(
-        "cn-toggle-group-item shrink-0 focus:z-10 focus-visible:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "cn-toggle-group-item group/keycap shrink-0 focus:z-10 focus-visible:z-10 active:z-10",
         toggleVariants({
-          variant: context.variant || variant,
-          size: context.size || size,
+          variant: resolvedVariant,
+          size: resolvedSize,
         }),
         className
       )}
       {...props}
     >
-      {children}
+      {typeof children === "function"
+        ? (renderProps) => (
+            <>
+              {ledIndicator}
+              {children(renderProps)}
+            </>
+          )
+        : showLed
+          ? (
+              <>
+                {ledIndicator}
+                {children}
+              </>
+            )
+          : children}
     </TogglePrimitive>
   )
 }
